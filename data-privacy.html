@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind Play CDN (runtime) -->
   <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
@@ -38,22 +38,39 @@
             48: "var(--spacing-48)",
           },
           colors: {
-            ink: "#1e1e1e",
-            "neutral-400": "#444444",
-            "neutral-300": "#6b6b6b",
-            "neutral-100": "#f5f5f5",
-            "partners-blue": "#e6e6ff",
+            ink: "var(--ink)",
+            "neutral-400": "var(--black-300)",
+            "neutral-300": "var(--black-200)",
+            "neutral-100": "var(--grey-10)",
+            "partners-blue": "var(--blue-05)",
           },
           fontFamily: {
             display: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
             body: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+          },
+          // Type scale — each entry carries the style's size AND line height,
+          // so `text-h5` is the whole Figma style, never a size on its own.
+          fontSize: {
+            display: ["var(--type-display-size)", "var(--type-display-lh)"],
+            h1: ["var(--type-h1-size)", "var(--type-h1-lh)"],
+            h2: ["var(--type-h2-size)", "var(--type-h2-lh)"],
+            h3: ["var(--type-h3-size)", "var(--type-h3-lh)"],
+            h4: ["var(--type-h4-size)", "var(--type-h4-lh)"],
+            h5: ["var(--type-h5-size)", "var(--type-h5-lh)"],
+            h6: ["var(--type-h6-size)", "var(--type-h6-lh)"],
+            "body-1": ["var(--type-body-1-size)", "var(--type-body-1-lh)"],
+            "body-2": ["var(--type-body-2-size)", "var(--type-body-2-lh)"],
+            "body-3": ["var(--type-body-3-size)", "var(--type-body-3-lh)"],
+            "body-4": ["var(--type-body-4-size)", "var(--type-body-4-lh)"],
+            "link-1": ["var(--type-link-1-size)", "var(--type-link-1-lh)"],
+            "link-2": ["var(--type-link-2-size)", "var(--type-link-2-lh)"],
           },
         },
       },
     };
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=156" />
+  <link rel="stylesheet" href="styles.css?v=198" />
 </head>
 
 <!-- Utility page: no folder-tab hero and no phone bottom nav — the design
@@ -106,22 +123,22 @@
     <section class="section-text-section">
       <div class="mx-auto w-full max-w-[1440px]">
         <div class="grid grid-cols-4 gap-x-4 gap-y-10 px-4 md:grid-cols-8 md:gap-x-6 md:gap-y-16 md:px-10 lg:gap-x-8 xl:grid-cols-12 xl:gap-x-10 xl:gap-y-20">
-          <div class="text-block col-span-4 md:col-span-8 xl:col-span-5 xl:col-start-2">
+          <div class="text-block col-span-4 md:col-span-6 xl:col-span-5 xl:col-start-2">
             <h2 class="text-block__title">Haftung für Inhalte</h2>
             <p class="text-block__body">Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
           </div>
 
-          <div class="text-block col-span-4 md:col-span-8 xl:col-span-5 xl:col-start-2">
+          <div class="text-block col-span-4 md:col-span-6 xl:col-span-5 xl:col-start-2">
             <h2 class="text-block__title">Haftung für Links</h2>
             <p class="text-block__body">Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
           </div>
 
-          <div class="text-block col-span-4 md:col-span-8 xl:col-span-5 xl:col-start-2">
+          <div class="text-block col-span-4 md:col-span-6 xl:col-span-5 xl:col-start-2">
             <h2 class="text-block__title">Urheberrecht</h2>
             <p class="text-block__body">Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
           </div>
 
-          <div class="text-block col-span-4 md:col-span-8 xl:col-span-5 xl:col-start-2">
+          <div class="text-block col-span-4 md:col-span-6 xl:col-span-5 xl:col-start-2">
             <h2 class="text-block__title">Datenschutz</h2>
             <p class="text-block__body">Die Nutzung unserer Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich. Soweit auf unseren Seiten personenbezogene Daten (beispielsweise Name, Anschrift oder eMail-Adressen) erhoben werden, erfolgt dies, soweit möglich, stets auf freiwilliger Basis. Diese Daten werden ohne Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben.</p>
             <p class="text-block__body">Wir weisen darauf hin, dass die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.</p>
@@ -167,6 +184,6 @@
     import * as Motion from "https://cdn.jsdelivr.net/npm/motion@14.1.0/+esm";
     window.Motion = Motion;
   </script>
-  <script src="script.js?v=50"></script>
+  <script src="script.js?v=52"></script>
 </body>
 </html>

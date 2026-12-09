@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind Play CDN (runtime) -->
   <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
@@ -52,24 +52,36 @@
             48: "var(--spacing-48)",
           },
           colors: {
-            ink: "#1e1e1e",
-            "neutral-400": "#444444",
-            "neutral-300": "#6b6b6b",
-            "neutral-100": "#f5f5f5",
+            ink: "var(--ink)",
+            "neutral-400": "var(--black-300)",
+            "neutral-300": "var(--black-200)",
+            "neutral-100": "var(--grey-10)",
           },
           fontFamily: {
             display: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
             body: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
           },
+          // Type scale — each entry carries the style's size AND line height,
+          // so `text-h5` is the whole Figma style, never a size on its own.
           fontSize: {
-            // "Display" text style from Figma working file:
-            // IBM Plex Sans Regular, 308px @ 1.1 line-height.
-            // Scaled responsively so it fits below xl while keeping the same
-            // canonical type identity at the design width (1440+).
+            // "Display" is scaled responsively here (it is 308px at the
+            // design width) while keeping the style's 1.1 line height.
             display: [
               "clamp(41px, 9vw, 108px)",
-              { lineHeight: "1.1", letterSpacing: "0em" },
+              { lineHeight: "var(--type-display-lh)", letterSpacing: "0em" },
             ],
+            h1: ["var(--type-h1-size)", "var(--type-h1-lh)"],
+            h2: ["var(--type-h2-size)", "var(--type-h2-lh)"],
+            h3: ["var(--type-h3-size)", "var(--type-h3-lh)"],
+            h4: ["var(--type-h4-size)", "var(--type-h4-lh)"],
+            h5: ["var(--type-h5-size)", "var(--type-h5-lh)"],
+            h6: ["var(--type-h6-size)", "var(--type-h6-lh)"],
+            "body-1": ["var(--type-body-1-size)", "var(--type-body-1-lh)"],
+            "body-2": ["var(--type-body-2-size)", "var(--type-body-2-lh)"],
+            "body-3": ["var(--type-body-3-size)", "var(--type-body-3-lh)"],
+            "body-4": ["var(--type-body-4-size)", "var(--type-body-4-lh)"],
+            "link-1": ["var(--type-link-1-size)", "var(--type-link-1-lh)"],
+            "link-2": ["var(--type-link-2-size)", "var(--type-link-2-lh)"],
           },
         },
       },
@@ -77,7 +89,7 @@
   </script>
 
   <!-- Project styles: nav folder-tab clip-path + scroll-morph live here -->
-  <link rel="stylesheet" href="styles.css?v=156" />
+  <link rel="stylesheet" href="styles.css?v=198" />
 </head>
 
 <body class="bg-white text-black font-body antialiased">
@@ -133,7 +145,7 @@
           <div class="flex flex-col gap-6 md:gap-2 xl:gap-12">
             <!-- Slide title + pause control (pause bottom-aligned to the title) -->
             <div class="flex items-end justify-between gap-4">
-              <h1 data-hero-title class="min-w-0 flex-1 font-body font-normal text-[41px] leading-[1.1] text-white md:text-[61px]">
+              <h1 data-hero-title class="min-w-0 flex-1 font-body font-normal text-h4 text-white md:text-h3">
                 Shaping the future of the public sector.
               </h1>
               <!-- Pause/play: the button component's "tertiary icon" type,
@@ -165,19 +177,19 @@
             <div class="hidden grid-cols-4 gap-6 md:grid xl:gap-10">
               <button type="button" class="hero-tab is-active flex h-12 flex-col justify-end gap-6 text-left xl:h-auto" data-hero-tab="0" data-slide-title="Shaping the future of the public sector.">
                 <span class="hero-tab__bar h-1 w-full"></span>
-                <span class="hero-tab__label hidden w-full overflow-hidden whitespace-nowrap font-body text-[27px] leading-[normal] text-ellipsis xl:block">Shaping the future</span>
+                <span class="hero-tab__label hidden w-full overflow-hidden whitespace-nowrap font-body text-h5 text-ellipsis xl:block">Shaping the future</span>
               </button>
               <button type="button" class="hero-tab flex h-12 flex-col justify-end gap-6 text-left xl:h-auto" data-hero-tab="1" data-slide-title="Visiting PolTech Summit in Berlin">
                 <span class="hero-tab__bar h-1 w-full"></span>
-                <span class="hero-tab__label hidden w-full overflow-hidden whitespace-nowrap font-body text-[27px] leading-[normal] text-ellipsis xl:block">PolTech Summit Berlin</span>
+                <span class="hero-tab__label hidden w-full overflow-hidden whitespace-nowrap font-body text-h5 text-ellipsis xl:block">PolTech Summit Berlin</span>
               </button>
               <button type="button" class="hero-tab flex h-12 flex-col justify-end gap-6 text-left xl:h-auto" data-hero-tab="2" data-slide-title="Running workshops at Harvard Kennedy School">
                 <span class="hero-tab__bar h-1 w-full"></span>
-                <span class="hero-tab__label hidden w-full overflow-hidden whitespace-nowrap font-body text-[27px] leading-[normal] text-ellipsis xl:block">German American Conference</span>
+                <span class="hero-tab__label hidden w-full overflow-hidden whitespace-nowrap font-body text-h5 text-ellipsis xl:block">German American Conference</span>
               </button>
               <button type="button" class="hero-tab flex h-12 flex-col justify-end gap-6 text-left xl:h-auto" data-hero-tab="3" data-slide-title="Visiting the London School of Economics and Political Science">
                 <span class="hero-tab__bar h-1 w-full"></span>
-                <span class="hero-tab__label hidden w-full overflow-hidden whitespace-nowrap font-body text-[27px] leading-[normal] text-ellipsis xl:block">German Symposium at LSE in London</span>
+                <span class="hero-tab__label hidden w-full overflow-hidden whitespace-nowrap font-body text-h5 text-ellipsis xl:block">German Symposium at LSE in London</span>
               </button>
             </div>
           </div>
@@ -189,7 +201,7 @@
     <section id="approach" class="pb-20 md:pb-32 xl:pb-48">
       <div class="mx-auto w-full max-w-[1440px] px-4 md:px-10">
         <div class="grid grid-cols-4 gap-x-4 md:grid-cols-8 md:gap-x-6 lg:gap-x-8 xl:grid-cols-12 xl:gap-x-10">
-          <p class="col-span-4 font-body text-[21px] leading-[normal] text-black md:col-span-7 md:text-[27px] md:text-pretty xl:col-span-8 xl:col-start-2 xl:text-[41px] xl:leading-[1.2]">
+          <p class="col-span-4 font-body text-body-1 text-black md:col-span-7 md:text-h5 md:text-pretty xl:col-span-8 xl:col-start-2 xl:text-h4">
             Public Makers is a movement that orients, enables, and connects students and trainees with the public sector to co-create its future operating system.
           </p>
         </div>
@@ -205,16 +217,16 @@
       <div class="px-4 xl:px-0">
         <div class="mx-auto flex max-w-[920px] items-start justify-center gap-10 text-center md:gap-6 xl:justify-between xl:gap-0">
           <div class="flex flex-col items-center gap-2 md:w-[149px] xl:w-[212px] xl:max-w-[300px] xl:gap-10">
-            <p class="w-full font-body text-pretty text-[41px] leading-[1.2] text-black md:text-[61px] md:leading-[normal] xl:text-[91px] xl:leading-[91px]">17+</p>
-            <p class="w-full font-body text-[18px] leading-[1.4] text-neutral-300 md:text-[21px] xl:text-[27px] xl:leading-[normal]">Projects</p>
+            <p class="w-full font-body text-pretty text-h4 text-black md:text-h3 xl:text-h2">17+</p>
+            <p class="w-full font-body text-body-2 text-neutral-300 md:text-body-1 xl:text-h5">Projects</p>
           </div>
           <div class="flex flex-col items-center gap-2 md:w-[149px] xl:w-[212px] xl:max-w-[300px] xl:gap-10">
-            <p class="w-full font-body text-pretty text-[41px] leading-[1.2] text-black md:text-[61px] md:leading-[normal] xl:text-[91px] xl:leading-[91px]">31</p>
-            <p class="w-full font-body text-[18px] leading-[1.4] text-neutral-300 md:text-[21px] xl:text-[27px] xl:leading-[normal]">Members</p>
+            <p class="w-full font-body text-pretty text-h4 text-black md:text-h3 xl:text-h2">31</p>
+            <p class="w-full font-body text-body-2 text-neutral-300 md:text-body-1 xl:text-h5">Members</p>
           </div>
           <div class="flex flex-col items-center gap-2 md:w-[149px] xl:w-[212px] xl:max-w-[300px] xl:gap-10">
-            <p class="w-full font-body text-pretty text-[41px] leading-[1.2] text-black md:text-[61px] md:leading-[normal] xl:text-[91px] xl:leading-[91px]">11</p>
-            <p class="w-full font-body text-[18px] leading-[1.4] text-neutral-300 md:text-[21px] xl:text-[27px] xl:leading-[normal]">Partners</p>
+            <p class="w-full font-body text-pretty text-h4 text-black md:text-h3 xl:text-h2">11</p>
+            <p class="w-full font-body text-body-2 text-neutral-300 md:text-body-1 xl:text-h5">Partners</p>
           </div>
         </div>
       </div>
@@ -229,9 +241,9 @@
       <div class="mx-auto w-full max-w-[1440px] px-4 md:px-10">
         <div class="grid grid-cols-4 gap-x-4 md:grid-cols-8 md:gap-x-6 lg:gap-x-8 xl:grid-cols-12 xl:gap-x-10">
         <div class="col-span-4 flex flex-col items-start gap-4 rounded-40 bg-black p-4 md:col-span-8 md:px-6 md:py-4 xl:col-span-10 xl:col-start-2 xl:gap-6 xl:p-12">
-          <h2 class="font-body text-[41px] leading-[1.2] text-white xl:text-[61px] xl:leading-[normal]">Our Vision</h2>
+          <h2 class="font-body text-h4 text-white xl:text-h3">Our Vision</h2>
           <div class="flex w-full flex-col items-center gap-8 md:items-start xl:gap-10">
-            <p class="w-full font-body text-[18px] leading-[1.4] text-white md:text-[27px] md:leading-[normal] xl:text-[41px] xl:leading-[1.2]">
+            <p class="w-full font-body text-body-2 text-white md:text-h5 xl:text-h4">
               An operating system of the state that is digital, adaptive and genuinely built around the people who live in it, co-created with the generation that inherits it.
             </p>
             <!-- Opened via JS (script.js): always dialog.showModal() so the
@@ -254,7 +266,7 @@
     <section class="pb-20 md:pb-32 xl:pb-48">
       <div class="mx-auto w-full max-w-[1440px] px-4 md:px-10">
         <div class="grid grid-cols-4 gap-x-4 md:grid-cols-8 md:gap-x-6 lg:gap-x-8 xl:grid-cols-12 xl:gap-x-10">
-          <p class="col-span-4 font-body text-[21px] leading-[normal] text-black md:col-span-7 md:text-[27px] md:text-pretty xl:col-span-8 xl:col-start-2 xl:text-[41px] xl:leading-[1.2]">
+          <p class="col-span-4 font-body text-body-1 text-black md:col-span-7 md:text-h5 md:text-pretty xl:col-span-8 xl:col-start-2 xl:text-h4">
             We give students the orientation to understand how public systems work, the practice to move them, and a community that carries them forward.
           </p>
         </div>
@@ -262,13 +274,19 @@
     </section>
 
     <!-- ===== Events carousel ===== -->
-    <section id="projects" class="overflow-hidden bg-white pb-20 md:pb-32 xl:pb-48">
+    <!-- overflow-x-clip, not overflow-hidden: the first card row sits flush
+         with the section's top edge, and a two-axis clip would cut the top
+         of the cards' focus ring. clip keeps the horizontal guard only. -->
+    <section id="projects" class="overflow-x-clip bg-white pb-20 md:pb-32 xl:pb-48">
       <div class="events-carousel mx-auto w-full max-w-[1440px]">
         <!-- Wrapper anchors fade overlays so they stop at the container's
              max-width (1440), not at the viewport edges. -->
         <div class="relative">
-        <!-- Horizontally scrollable strip -->
-        <div class="no-scrollbar overflow-x-auto pl-4 md:pl-10" data-events-track>
+        <!-- Horizontally scrollable strip. overflow-x:auto also clips on the
+             y axis, and the strip is exactly card-tall, so the site-wide focus
+             ring (2px outline, 2px offset) lost its top and bottom edges.
+             py-1 -my-1 gives the clip box that 4px without moving anything. -->
+        <div class="no-scrollbar overflow-x-auto py-1 -my-1 pl-4 md:pl-10" data-events-track>
           <!-- Each card is one link to its event subpage. All five point at
                event.html for now — it is the only event page that exists, and
                it carries the PM x TUM.ai Hackathon content from the design.
@@ -284,9 +302,9 @@
                 <div class="flex flex-col gap-4">
                   <div class="flex items-baseline justify-between">
                     <span class="badge badge--xs">Micro Masterclass</span>
-                    <span class="font-body text-[14px] leading-[normal] text-neutral-300 xl:text-[18px] xl:leading-[1.4]">2026/01/06</span>
+                    <span class="font-body text-body-4 text-neutral-300 xl:text-body-2">2026/01/06</span>
                   </div>
-                  <p class="line-clamp-3 font-body text-[21px] leading-[1.4] text-black md:line-clamp-2 xl:text-[27px] xl:leading-[normal]">Zaim Sari on digital sovereignty in public sector</p>
+                  <p class="line-clamp-3 font-body text-body-1 text-black md:line-clamp-2 xl:text-h5">Zaim Sari on digital sovereignty in public sector</p>
                 </div>
               </a>
             </li>
@@ -298,9 +316,9 @@
                 <div class="flex flex-col gap-4">
                   <div class="flex items-baseline justify-between">
                     <span class="badge badge--xs">Hackathon</span>
-                    <span class="font-body text-[14px] leading-[normal] text-neutral-300 xl:text-[18px] xl:leading-[1.4]">2026/12/06</span>
+                    <span class="font-body text-body-4 text-neutral-300 xl:text-body-2">2026/12/06</span>
                   </div>
-                  <p class="line-clamp-3 font-body text-[21px] leading-[1.4] text-black md:line-clamp-2 xl:text-[27px] xl:leading-[normal]">CODE THE STATE</p>
+                  <p class="line-clamp-3 font-body text-body-1 text-black md:line-clamp-2 xl:text-h5">CODE THE STATE</p>
                 </div>
               </a>
             </li>
@@ -312,9 +330,9 @@
                 <div class="flex flex-col gap-4">
                   <div class="flex items-baseline justify-between">
                     <span class="badge badge--xs">Micro Masterclass</span>
-                    <span class="font-body text-[14px] leading-[normal] text-neutral-300 xl:text-[18px] xl:leading-[1.4]">2026/20/04</span>
+                    <span class="font-body text-body-4 text-neutral-300 xl:text-body-2">2026/20/04</span>
                   </div>
-                  <p class="line-clamp-3 font-body text-[21px] leading-[1.4] text-black md:line-clamp-2 xl:text-[27px] xl:leading-[normal]">Laura Geissler on public sector modernisation</p>
+                  <p class="line-clamp-3 font-body text-body-1 text-black md:line-clamp-2 xl:text-h5">Laura Geissler on public sector modernisation</p>
                 </div>
               </a>
             </li>
@@ -326,9 +344,9 @@
                 <div class="flex flex-col gap-4">
                   <div class="flex items-baseline justify-between">
                     <span class="badge badge--xs">Hackathon</span>
-                    <span class="font-body text-[14px] leading-[normal] text-neutral-300 xl:text-[18px] xl:leading-[1.4]">2026/10/04</span>
+                    <span class="font-body text-body-4 text-neutral-300 xl:text-body-2">2026/10/04</span>
                   </div>
-                  <p class="line-clamp-3 font-body text-[21px] leading-[1.4] text-black md:line-clamp-2 xl:text-[27px] xl:leading-[normal]">Agora Hacks</p>
+                  <p class="line-clamp-3 font-body text-body-1 text-black md:line-clamp-2 xl:text-h5">Agora Hacks</p>
                 </div>
               </a>
             </li>
@@ -340,9 +358,9 @@
                 <div class="flex flex-col gap-4">
                   <div class="flex items-baseline justify-between">
                     <span class="badge badge--xs">PM goes…</span>
-                    <span class="font-body text-[14px] leading-[normal] text-neutral-300 xl:text-[18px] xl:leading-[1.4]">2026/02/02</span>
+                    <span class="font-body text-body-4 text-neutral-300 xl:text-body-2">2026/02/02</span>
                   </div>
-                  <p class="line-clamp-3 font-body text-[21px] leading-[1.4] text-black md:line-clamp-2 xl:text-[27px] xl:leading-[normal]">LSE German Symposium</p>
+                  <p class="line-clamp-3 font-body text-body-1 text-black md:line-clamp-2 xl:text-h5">LSE German Symposium</p>
                 </div>
               </a>
             </li>
@@ -405,7 +423,7 @@
              phone and tablet and sits on cols 2-11 on desktop, same as the
              title. -->
         <div class="grid grid-cols-4 items-center gap-x-4 px-4 md:grid-cols-8 md:gap-x-6 md:px-10 lg:gap-x-8 xl:grid-cols-12 xl:gap-x-10">
-          <h2 class="col-span-3 font-body text-[41px] leading-[1.2] text-black md:col-span-7 xl:col-span-8 xl:col-start-2 xl:text-[61px] xl:leading-[normal]">
+          <h2 class="col-span-3 font-body text-h4 text-black md:col-span-7 xl:col-span-8 xl:col-start-2 xl:text-h3">
             Partners
           </h2>
           <div class="col-span-1 flex justify-end xl:col-span-2 xl:col-start-10">
@@ -486,12 +504,12 @@
           <!-- Left column: title + paragraph (top), email (bottom) -->
           <div class="flex flex-col gap-8 md:flex-1 md:justify-between xl:w-[542px] xl:flex-none">
             <div class="flex flex-col gap-6 md:gap-8 xl:gap-10">
-              <h2 class="font-body text-balance text-[41px] leading-[normal] text-black xl:text-[61px]">Contact us</h2>
-              <p class="font-body text-[21px] leading-[1.4] text-black xl:text-[27px] xl:leading-[normal]">
+              <h2 class="font-body text-balance text-h4 text-black xl:text-h3">Contact us</h2>
+              <p class="font-body text-body-1 text-black xl:text-h5">
                 We're open for inquiries of organisations interested in working with us.
               </p>
             </div>
-            <p class="font-body text-[21px] leading-[normal] text-black xl:text-[27px]">
+            <p class="font-body text-body-1 text-black xl:text-h5">
               <a href="mailto:hello@publicmakers.org" class="hover:underline">hello@publicmakers.org</a>
             </p>
           </div>
@@ -503,8 +521,8 @@
             </div>
             <div class="flex w-full items-start">
               <div class="flex min-w-0 flex-1 flex-col gap-0 pt-3 xl:pt-1">
-                <p class="font-body text-[21px] leading-[normal] text-black xl:text-[27px]">Johanna Maria Schmidt</p>
-                <p class="font-body text-[21px] leading-[1.4] text-neutral-300 xl:text-[27px] xl:leading-[normal]">Responsible for partnerships</p>
+                <p class="font-body text-body-1 text-black xl:text-h5">Johanna Maria Schmidt</p>
+                <p class="font-body text-body-1 text-neutral-300 xl:text-h5">Responsible for partnerships</p>
               </div>
               <a href="#" aria-label="Johanna Maria Schmidt on LinkedIn" class="flex size-12 shrink-0 items-center justify-center rounded-16">
                 <img src="assets/icon-linkedin.svg" alt="" class="h-6 w-6" />
@@ -549,7 +567,8 @@
   <!-- ===== Manifesto modal ===== -->
   <!-- Native <dialog>, opened as a modal via dialog.showModal() in script.js
        (the trigger carries data-dialog-open); ::backdrop styles the scrim. -->
-  <dialog id="manifesto-dialog" class="manifesto-dialog" aria-labelledby="manifesto-title">
+  <dialog id="manifesto-dialog" class="manifesto-dialog" tabindex="-1" aria-labelledby="manifesto-title">
+    <div class="manifesto-dialog__sheet">
     <div class="manifesto-dialog__content">
       <header class="manifesto-dialog__header">
         <h2 id="manifesto-title" class="manifesto-dialog__title">Public Makers</h2>
@@ -578,11 +597,13 @@
       </section>
     </div>
 
+    </div>
+
     <!-- Close handled in script.js (dialog.close()). -->
     <button
       type="button"
       data-dialog-close
-      class="manifesto-dialog__close"
+      class="btn btn--tertiary btn--icon manifesto-dialog__close"
       aria-label="Close dialog">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6">
         <path d="M6 6l12 12M18 6L6 18" />
@@ -595,7 +616,7 @@
     import * as Motion from "https://cdn.jsdelivr.net/npm/motion@14.1.0/+esm";
     window.Motion = Motion;
   </script>
-  <script src="script.js?v=50"></script>
+  <script src="script.js?v=52"></script>
   <!-- nav-mobile — phone bottom nav (Figma 674:10045) -->
   <nav class="nav-mobile" aria-label="Sections">
     <div class="nav-mobile__bar">

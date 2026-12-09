@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member journey — public makers</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Play CDN (runtime) -->
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        screens: { sm: "481px", md: "750px", lg: "941px", xl: "1281px" },
+        container: {
+          center: true,
+          padding: { DEFAULT: "16px", sm: "40px", md: "40px", lg: "40px", xl: "40px" },
+          screens: { xl: "1440px" },
+        },
+        extend: {
+          borderRadius: {
+            0: "var(--radius-0)", 2: "var(--radius-2)", 4: "var(--radius-4)",
+            8: "var(--radius-8)", 12: "var(--radius-12)", 16: "var(--radius-16)",
+            24: "var(--radius-24)", 32: "var(--radius-32)", 40: "var(--radius-40)",
+            48: "var(--radius-48)", 56: "var(--radius-56)", 64: "var(--radius-64)",
+            72: "var(--radius-72)", 80: "var(--radius-80)", full: "var(--radius-full)",
+          },
+          spacing: {
+            0: "var(--spacing-0)", 1: "var(--spacing-1)", 2: "var(--spacing-2)",
+            3: "var(--spacing-3)", 4: "var(--spacing-4)", 5: "var(--spacing-5)",
+            6: "var(--spacing-6)", 8: "var(--spacing-8)", 10: "var(--spacing-10)",
+            12: "var(--spacing-12)", 16: "var(--spacing-16)", 20: "var(--spacing-20)",
+            24: "var(--spacing-24)", 28: "var(--spacing-28)", 32: "var(--spacing-32)",
+            36: "var(--spacing-36)", 40: "var(--spacing-40)", 44: "var(--spacing-44)",
+            48: "var(--spacing-48)",
+          },
+          colors: {
+            ink: "var(--ink)",
+            "neutral-400": "var(--black-300)",
+            "neutral-300": "var(--black-200)",
+            "neutral-100": "var(--grey-10)",
+            "partners-blue": "var(--blue-05)",
+          },
+          fontFamily: {
+            display: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+            body: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+          },
+          // Type scale — each entry carries the style's size AND line height,
+          // so `text-h5` is the whole Figma style, never a size on its own.
+          fontSize: {
+            display: ["var(--type-display-size)", "var(--type-display-lh)"],
+            h1: ["var(--type-h1-size)", "var(--type-h1-lh)"],
+            h2: ["var(--type-h2-size)", "var(--type-h2-lh)"],
+            h3: ["var(--type-h3-size)", "var(--type-h3-lh)"],
+            h4: ["var(--type-h4-size)", "var(--type-h4-lh)"],
+            h5: ["var(--type-h5-size)", "var(--type-h5-lh)"],
+            h6: ["var(--type-h6-size)", "var(--type-h6-lh)"],
+            "body-1": ["var(--type-body-1-size)", "var(--type-body-1-lh)"],
+            "body-2": ["var(--type-body-2-size)", "var(--type-body-2-lh)"],
+            "body-3": ["var(--type-body-3-size)", "var(--type-body-3-lh)"],
+            "body-4": ["var(--type-body-4-size)", "var(--type-body-4-lh)"],
+            "link-1": ["var(--type-link-1-size)", "var(--type-link-1-lh)"],
+            "link-2": ["var(--type-link-2-size)", "var(--type-link-2-lh)"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=198" />
+</head>
+
+<!-- Per-page accent: blue for the active "Partners" tab. -->
+<!-- Per-page accent: black, as the Join us hero this page continues. -->
+<body class="bg-white text-black font-body antialiased" style="--selected-tab-color: var(--black-500); --selected-tab-text: var(--white);">
+  <!-- ===== Navigation ===== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+    <a class="nav__logo" href="index.html" aria-label="public makers home">
+      <img src="assets/logo-nav.svg" alt="public makers" />
+    </a>
+
+    <nav class="nav__tabs" aria-label="Primary">
+      <a class="tab" href="approach.html">
+        <span class="tab__label">Approach</span>
+      </a>
+      <!-- Projects temporarily hidden from the nav.
+      <a class="tab" href="projects.html">
+        <span class="tab__label">Projects</span>
+      </a>
+      -->
+      <a class="tab" href="partners.html">
+        <span class="tab__label">Partners</span>
+      </a>
+      <a class="tab" href="about.html">
+        <span class="tab__label">About</span>
+      </a>
+      <a class="tab tab--primary" href="joinus.html">
+        <span class="tab__pill">Join us</span>
+      </a>
+    </nav>
+    <a class="nav__cta tab__pill" href="joinus.html">Join us</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero folder — text + 4:3 image content. Dark panel, as the
+         Join us hero: the back link returns to the testimonial that sends
+         the reader here. ===== -->
+    <section class="hero-folder hero-folder--dark">
+      <div class="hero-folder__panel">
+        <div class="hero-folder__title">
+          <a class="link" href="joinus.html">
+            <span class="link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 19.5L11.5575 18.4425L5.8725 12.75H21V11.25H5.8725L11.5575 5.5575L10.5 4.5L3 12L10.5 19.5Z"/></svg></span>
+            Back
+          </a>
+          <h1>Member journey</h1>
+        </div>
+        <div class="hero-folder__content hero-content--text-image">
+          <p>Maria joined Public Makers early on and has shaped how the community looks and feels ever since. We talked about her beginnings, late-night hackathon prep, and why good design belongs in the public sector.</p>
+          <img src="assets/testimonial-maria.jpg" alt="Maria Kamenskaya" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Interview — question/answer pairs. ===== -->
+    <section class="interview-section">
+      <div class="interview-section__content">
+        <div class="interview-qa">
+          <p class="interview-qa__question"><span class="interview-qa__speaker">PM:</span> Maria, how did you end up at Public Makers?</p>
+          <p class="interview-qa__answer"><span class="interview-qa__speaker">Maria:</span> Honestly, through a LinkedIn message I almost ignored. Our founder reached out and said they were building a community of people who want to make public services better and needed someone to think about design for the NPO. I was skeptical, since I get a lot of those messages. But this one was personal and specific. We had a coffee call, and not long after that I was on board.</p>
+        </div>
+
+        <div class="interview-qa">
+          <p class="interview-qa__question"><span class="interview-qa__speaker">PM:</span> You were one of the first members. What was it like back then?</p>
+          <p class="interview-qa__answer"><span class="interview-qa__speaker">Maria:</span> Small and a bit chaotic, in a good way. There were only a handful of us, a very minimal website and our shared Notion page with lots of ideas. With my knowledge in design I saw the potential to support Public Makers and started to drive projects.</p>
+        </div>
+
+        <blockquote class="quote">„Being involved in Public Makers enabled me to lead projects and connect with likeminded people that want to make change happen in the public sector.“</blockquote>
+
+        <div class="interview-qa">
+          <p class="interview-qa__question"><span class="interview-qa__speaker">PM:</span> You helped build the Public Makers brand. What was the idea behind it?</p>
+          <p class="interview-qa__answer"><span class="interview-qa__speaker">Maria:</span> I started from an already existing but minimal corporate identity. We wanted it to feel open and approachable, not like another government portal and not like a slick startup either. Public Makers is about people doing things, so the identity needed to feel hands-on and a little unfinished, as if there’s always room for someone new. It also had to be accessible from day one. If you work on public services, you can’t make a brand that excludes people.</p>
+        </div>
+
+        <div class="interview-qa">
+          <p class="interview-qa__question"><span class="interview-qa__speaker">PM:</span> You also co-organized “Hack the State.”</p>
+          <p class="interview-qa__answer"><span class="interview-qa__speaker">Maria:</span> I co-organized the hackathon and designed its micro-site. The site had a clear job: explain the challenge in plain language, make signing up easy, and get people excited without overpromising. We had a tight timeline, so I designed and implemented the website directly myself.  During the event itself I did a bit of everything: supporting our lead for this event, making sure the signage pointed to the right rooms and documeting for our social media.</p>
+        </div>
+
+        <img class="interview-image"
+             src="assets/hackathon-codethestate-alle-teilnehmer.jpg"
+             alt="The participants of the Code the State hackathon" />
+
+        <div class="interview-qa">
+          <p class="interview-qa__question"><span class="interview-qa__speaker">PM:</span> Your main project was the publicmakers.org website redesign. Why was it needed?</p>
+          <p class="interview-qa__answer"><span class="interview-qa__speaker">Maria:</span> The old site looked outdated, lacked character and didn’t properly communicate our values. So I started by talking to our board, members and newcomers about what they were actually looking for. Other important aspects where to highlight upcoming events, communicate to partners what kind of initiatives Public Makers is driving and why we are simply a seriously cool NPO worth partnering with.</p>
+        </div>
+
+        <div class="interview-qa">
+          <p class="interview-qa__question"><span class="interview-qa__speaker">PM:</span> What changed?</p>
+          <p class="interview-qa__answer"><span class="interview-qa__speaker">Maria:</span> Everything! I’ve created a custom design with a unique visual identity, improved accessibility and gave member stories like this one a proper home. I led the design and Tim from Coding for Change implemented the CMS.</p>
+        </div>
+
+        <div class="interview-qa">
+          <p class="interview-qa__question"><span class="interview-qa__speaker">PM:</span> Any advice for future members?</p>
+          <p class="interview-qa__answer"><span class="interview-qa__speaker">Maria:</span> Be realistic about your time. Volunteering takes commitment, so make sure you can balance it with your studies. It’s worth it, though. Everyone at Public Makers is doing interesting things outside the community and brings that experience and network back in, so you’re joining a really inspiring group of people. Many joined for a single event and stayed because of the community.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer__panel">
+      <div class="footer__inner">
+        <a class="footer__logo" href="index.html" aria-label="public makers home">
+          <img src="assets/logo-footer.svg" alt="public makers" />
+        </a>
+        <div class="footer__right">
+          <div class="footer__social">
+            <a class="btn btn--dark btn--secondary btn--icon btn--xs" href="https://de.linkedin.com/company/public-makers" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img class="btn__icon" src="assets/icon-linkedin-white.svg" alt="" /></a>
+            <a class="btn btn--dark btn--secondary btn--icon btn--xs" href="https://www.instagram.com/public.makers/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img class="btn__icon" src="assets/icon-instagram-white.svg" alt="" /></a>
+          </div>
+          <div class="footer__meta">
+            <nav class="footer__links" aria-label="Legal">
+              <a class="link" href="imprint.html">Imprint</a>
+              <a class="link" href="data-privacy.html">Data privacy</a>
+            </nav>
+          </div>
+          <div class="footer__credits">
+            <p class="footer__webdesign">
+              <span class="footer__credits-made">Webdesign with <span class="footer__heart">❤️</span></span>
+              <span>by <a class="link link--inline" href="https://kamenskaya-design.com/" target="_blank" rel="noopener noreferrer">Maria Kamenskaya</a> &amp; <a class="link link--inline" href="https://julien-stoll.com/" target="_blank" rel="noopener noreferrer">Julien Stoll</a></span>
+            </p>
+            <p class="footer__copy">© 2025 public makers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Motion (motion.dev) — exposed as window.Motion -->
+  <script type="module">
+    import * as Motion from "https://cdn.jsdelivr.net/npm/motion@14.1.0/+esm";
+    window.Motion = Motion;
+  </script>
+  <script src="script.js?v=52"></script>
+  <!-- nav-mobile — phone bottom nav (Figma 674:10045) -->
+  <nav class="nav-mobile" aria-label="Sections">
+    <div class="nav-mobile__bar">
+        <a class="nav-item-mobile" href="approach.html">Approach</a>
+        <!-- Projects temporarily hidden from the nav.
+        <a class="nav-item-mobile" href="projects.html">Projects</a>
+        -->
+        <a class="nav-item-mobile" href="partners.html">Partners</a>
+        <a class="nav-item-mobile" href="about.html">About</a>
+    </div>
+  </nav>
+</body>
+</html>

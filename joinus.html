@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind Play CDN (runtime) -->
   <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
@@ -38,24 +38,41 @@
             48: "var(--spacing-48)",
           },
           colors: {
-            ink: "#1e1e1e",
-            "neutral-400": "#444444",
-            "neutral-300": "#6b6b6b",
-            "neutral-200": "#949494",
-            "neutral-100": "#f5f5f5",
-            "card-dark": "#121212",
-            "card-border": "#2b2b2b",
+            ink: "var(--ink)",
+            "neutral-400": "var(--black-300)",
+            "neutral-300": "var(--black-200)",
+            "neutral-200": "var(--black-100)",
+            "neutral-100": "var(--grey-10)",
+            "card-dark": "var(--card-dark)",
+            "card-border": "var(--black-400)",
           },
           fontFamily: {
             display: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
             body: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+          },
+          // Type scale — each entry carries the style's size AND line height,
+          // so `text-h5` is the whole Figma style, never a size on its own.
+          fontSize: {
+            display: ["var(--type-display-size)", "var(--type-display-lh)"],
+            h1: ["var(--type-h1-size)", "var(--type-h1-lh)"],
+            h2: ["var(--type-h2-size)", "var(--type-h2-lh)"],
+            h3: ["var(--type-h3-size)", "var(--type-h3-lh)"],
+            h4: ["var(--type-h4-size)", "var(--type-h4-lh)"],
+            h5: ["var(--type-h5-size)", "var(--type-h5-lh)"],
+            h6: ["var(--type-h6-size)", "var(--type-h6-lh)"],
+            "body-1": ["var(--type-body-1-size)", "var(--type-body-1-lh)"],
+            "body-2": ["var(--type-body-2-size)", "var(--type-body-2-lh)"],
+            "body-3": ["var(--type-body-3-size)", "var(--type-body-3-lh)"],
+            "body-4": ["var(--type-body-4-size)", "var(--type-body-4-lh)"],
+            "link-1": ["var(--type-link-1-size)", "var(--type-link-1-lh)"],
+            "link-2": ["var(--type-link-2-size)", "var(--type-link-2-lh)"],
           },
         },
       },
     };
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=156" />
+  <link rel="stylesheet" href="styles.css?v=198" />
 </head>
 
 <!-- Per-page accent: Join us tab becomes a BLACK folder tab with white text. -->
@@ -97,10 +114,10 @@
     <!-- ===== Hero (black panel with journey card) ===== -->
     <section>
       <div class="hero-folder">
-        <div class="overflow-hidden rounded-40 bg-black px-6 pb-4 pt-4 min-h-[240px] md:min-h-[400px] xl:min-h-[640px] xl:px-[118px] xl:pb-10 xl:pt-16">
+        <div class="overflow-hidden rounded-40 bg-black px-6 pb-4 pt-4 min-h-[240px] md:min-h-[300px] xl:min-h-[640px] xl:px-[118px] xl:pb-10 xl:pt-16">
           <div class="grid grid-cols-4 gap-2 md:grid-cols-8 md:gap-y-0 xl:grid-cols-12 xl:gap-y-2">
             <!-- Title -->
-            <h1 class="col-span-4 mb-6 font-body font-normal text-balance text-[41px] leading-[1.1] text-white md:col-span-8 xl:col-span-12 xl:mb-16 xl:text-[91px]">
+            <h1 class="col-span-4 mb-6 font-body font-normal text-balance text-h4 text-white md:col-span-8 xl:col-span-12 xl:mb-16 xl:text-h2">
               Become a Public Maker!
             </h1>
 
@@ -266,14 +283,14 @@
           <!-- Quote + attribution + button -->
           <div class="col-span-4 flex flex-col gap-10 md:col-start-1 md:row-start-1 md:justify-center md:pl-4 xl:col-span-5 xl:col-start-2 xl:gap-12 xl:pl-0">
             <div class="flex flex-col gap-2 xl:gap-6">
-              <blockquote class="testimonial-quote font-body text-[21px] leading-[1.4] text-black xl:text-pretty xl:text-[27px] xl:leading-[normal]">
+              <blockquote class="testimonial-quote font-body text-body-1 text-black xl:text-pretty xl:text-h5">
                 „Being involved in Public Makers enabled me to lead projects and connect with likeminded people that want to make change happen in the public sector. “
               </blockquote>
-              <cite class="font-body text-[14px] not-italic leading-normal text-neutral-400 xl:text-[21px] xl:leading-[1.4]">
+              <cite class="font-body text-body-4 not-italic text-neutral-400 xl:text-body-1">
                 <span class="block xl:inline">Maria Kamenskaya<span class="hidden xl:inline">,</span></span><span class="block xl:ml-1 xl:inline">Head of Design at Public Makers</span>
               </cite>
             </div>
-            <a href="#" class="btn btn--secondary self-start">
+            <a href="member-journey.html" class="btn btn--secondary self-start">
               <span class="btn__label">More about this story</span>
               <svg viewBox="0 0 24 24" class="btn__icon" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
@@ -430,7 +447,7 @@
     import * as Motion from "https://cdn.jsdelivr.net/npm/motion@14.1.0/+esm";
     window.Motion = Motion;
   </script>
-  <script src="script.js?v=50"></script>
+  <script src="script.js?v=52"></script>
   <!-- nav-mobile — phone bottom nav (Figma 674:10045) -->
   <nav class="nav-mobile" aria-label="Sections">
     <div class="nav-mobile__bar">

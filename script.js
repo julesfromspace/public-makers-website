@@ -176,6 +176,11 @@
   function openDialog(d) {
     if (!d || typeof d.showModal !== "function" || d.open) return;
     d.showModal();
+    // showModal() hands focus to the first focusable thing inside — the close
+    // button, which then wears a focus ring the moment the sheet opens. Park
+    // it on the dialog instead (tabindex="-1" in the markup): the label still
+    // gets announced, Esc still closes, and Tab reaches the close button.
+    d.focus({ preventScroll: true });
     syncScrollLock();
     // Backup: Esc / native close also releases the lock. `cancel` fires while
     // the dialog is still open, so defer a tick until after it has closed.
@@ -240,7 +245,12 @@
     let timer = null;
     let startedAt = 0;      // when the running timer was last (re)started
     let remaining = DURATION_MS;
-    let paused = false;
+    // Two independent pause sources: the pause/play button, and keyboard
+    // focus inside the list. Either one freezes the rotation; the button
+    // only ever reflects its own state.
+    let userPaused = false;
+    let focusPaused = false;
+    const isPaused = () => userPaused || focusPaused;
 
     function schedule(ms) {
       if (timer) { clearTimeout(timer); timer = null; }
@@ -265,8 +275,8 @@
       cards[current].classList.add("is-counting");
 
       // While paused the bar is frozen by CSS, so the card just waits with a
-      // full budget until the viewer presses play.
-      if (paused) { remaining = DURATION_MS; return; }
+      // full budget until the rotation resumes.
+      if (isPaused()) { remaining = DURATION_MS; return; }
       schedule(DURATION_MS);
     }
 
@@ -285,36 +295,68 @@
     const iconPlay = pauseBtn && pauseBtn.querySelector('[data-cards-icon="play"]');
 
     function render() {
-      list.classList.toggle("is-paused", paused);
-      if (iconPause) iconPause.classList.toggle("hidden", paused);
-      if (iconPlay) iconPlay.classList.toggle("hidden", !paused);
+      list.classList.toggle("is-paused", isPaused());
+      if (iconPause) iconPause.classList.toggle("hidden", userPaused);
+      if (iconPlay) iconPlay.classList.toggle("hidden", !userPaused);
       if (pauseBtn) {
         pauseBtn.setAttribute(
           "aria-label",
-          paused ? "Play auto-rotation" : "Pause auto-rotation"
+          userPaused ? "Play auto-rotation" : "Pause auto-rotation"
         );
       }
     }
 
-    function setPaused(next) {
-      if (paused === next) return;
-      paused = next;
-      if (paused) {
-        if (timer) { clearTimeout(timer); timer = null; }
-        remaining = Math.max(0, remaining - (Date.now() - startedAt));
-      } else {
-        schedule(remaining || DURATION_MS);
+    // Re-derive the effective pause after either source changed: stop the
+    // timer and bank what is left, or resume from the banked remainder.
+    function applyPause(was) {
+      const now = isPaused();
+      if (was !== now) {
+        if (now) {
+          if (timer) { clearTimeout(timer); timer = null; }
+          remaining = Math.max(0, remaining - (Date.now() - startedAt));
+        } else {
+          schedule(remaining || DURATION_MS);
+        }
       }
       render();
     }
 
-    if (pauseBtn) {
-      pauseBtn.addEventListener("click", () => setPaused(!paused));
+    function setUserPaused(next) {
+      if (userPaused === next) return;
+      const was = isPaused();
+      userPaused = next;
+      applyPause(was);
     }
+
+    function setFocusPaused(next) {
+      if (focusPaused === next) return;
+      const was = isPaused();
+      focusPaused = next;
+      applyPause(was);
+    }
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", () => setUserPaused(!userPaused));
+    }
+
+    // Keyboard focus anywhere inside a card pauses the rotation so the open
+    // card can't rotate away from under the reader; leaving the list resumes
+    // it. Keyed to :focus-visible, so a mouse click that happens to focus a
+    // button (and plain hover) does not pause.
+    const focusInside = () => {
+      const el = document.activeElement;
+      return !!el && list.contains(el) && el.matches(":focus-visible");
+    };
+    list.addEventListener("focusin", () => setFocusPaused(focusInside()));
+    list.addEventListener("focusout", () => {
+      // activeElement is still the old element during focusout; decide once
+      // focus has actually moved.
+      setTimeout(() => setFocusPaused(focusInside()), 0);
+    });
 
     // Respect reduced-motion: keep the first card open, no auto-rotate, no bar.
     if (reduce) {
-      paused = true;
+      userPaused = true;
       cards.forEach((c, idx) =>
         c.setAttribute("aria-expanded", idx === 0 ? "true" : "false")
       );

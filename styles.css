@@ -10,18 +10,45 @@
   --yellow-10: #fae1aa;
   --blue-05:   #e6e6ff;
   --black-500: #000000;  /* "black" */
-  --black-400: #2b2b2b;  /* "black 400" */
-  --black-300: #444444;  /* "black 300" */
-  --black-200: #6b6b6b;  /* "black 200" */
-  --black-100: #949494;  /* "black 100" */
-  --black-50:  #cccccc;  /* "black 50" */
-  --black-20:  #dbdbdb;  /* "black 20" */
+  --black-400: #28292B;  /* "black 400" */
+  --black-300: #404144;  /* "black 300" */
+  --black-200: #6A6A6B;  /* "black 200" */
+  --black-100: #8F9094;  /* "black 100" */
+  --black-50:  #C8C9CC;  /* "black 50" */
+  --black-20:  #D9DADB;  /* "black 20" */
   --ink: #1e1e1e;
   --white: #ffffff;
   --white-16: rgba(255, 255, 255, 0.16);  /* white 16% — dark-theme fills */
   --white-28: rgba(255, 255, 255, 0.28);  /* white 28% — dark-theme hover */
-  --grey-10: #f5f5f5;    /* "black 10" */
+  --white-40: rgba(255, 255, 255, 0.40);  /* white 40% — inactive label on media */
+  --white-56: rgba(255, 255, 255, 0.56);  /* white 56% — inactive bar on media */
+  --scrim:    rgba(0, 0, 0, 0.72);        /* modal scrim */
+  /* Card fill on the black Join us panel. Deliberately NOT black 500: it has
+     to read as a card against a pure-black ground, so it sits off the ramp. */
+  --card-dark: #121212;
+  --grey-10: #F5F5F5;    /* "black 10" */
   --focus: #FF00D9;
+
+  /* Type scale — the Figma text styles, size + line-height in pairs.
+     Headings run tight (H2 100, H3 110, H4/H5 120, H6 130), body runs 140
+     and links 120. Note the three size collisions: 21 is both H6 and Body 1,
+     18 both Body 2 and Link 1, 16 both Body 3 and Link 2 — the line-height
+     is what separates them, so always take a size and its pair together.
+     Emphasized body styles are the same size and line-height in SemiBold. */
+  --type-display-size: 308px;  --type-display-lh: 1.1;
+  --type-h1-size:      137px;  --type-h1-lh:      1.3;
+  --type-h2-size:       91px;  --type-h2-lh:      1;
+  --type-h3-size:       61px;  --type-h3-lh:      1.1;
+  --type-h4-size:       41px;  --type-h4-lh:      1.2;
+  --type-h5-size:       27px;  --type-h5-lh:      1.2;
+  --type-h6-size:       21px;  --type-h6-lh:      1.3;
+  --type-body-1-size:   21px;  --type-body-1-lh:  1.4;
+  --type-body-2-size:   18px;  --type-body-2-lh:  1.4;
+  --type-body-3-size:   16px;  --type-body-3-lh:  1.4;
+  --type-body-4-size:   14px;  --type-body-4-lh:  1.2;
+  --type-link-1-size:   18px;  --type-link-1-lh:  1.2;
+  --type-link-2-size:   16px;  --type-link-2-lh:  1.2;
+  --font-weight-emphasized: 600;   /* SemiBold */
 
   /* Spacing scale — Tailwind keys -> px (4px base). Single source for both
      Tailwind utilities (tailwind.config spacing references these) and
@@ -236,8 +263,8 @@ img {
      edge sits flush on the navbar bottom. */
   clip-path: path("M 29 28 C 29 12.54 41.54 0 57 0 L 134 0 C 149.46 0 162 12.54 162 28 L 162 45 C 162 60.46 175.54 73 191 73 L 0 73 C 15.46 73 29 60.46 29 45 Z");
   font-family: var(--font-display);
-  font-size: 21px;
-  line-height: 1.4;
+  font-size: var(--type-body-1-size);  /* Body 1 */
+  line-height: var(--type-body-1-lh);
   color: var(--black-500);
   white-space: nowrap;
   /* No transitions on non-selected tabs — the hover state (pill-shaped
@@ -300,8 +327,8 @@ img {
   background: var(--black-500);
   color: var(--white);
   font-family: var(--font-display);
-  font-size: 21px;
-  line-height: 1.4;
+  font-size: var(--type-body-1-size);  /* Body 1 */
+  line-height: var(--type-body-1-lh);
   white-space: nowrap;
 }
 
@@ -332,7 +359,7 @@ img {
 /* ============================================================
    Nav — tablet variant (md 750 → < xl 1281). Figma "folder tab"
    tablet variants: compact rounded/16 pills instead of the folder
-   shape. Default = white pill (18px black), selected = grey (#f5f5f5)
+   shape. Default = white pill (18px black), selected = grey (#F5F5F5)
    with rounded top only, primary = black pill (18px white).
    ============================================================ */
 /* Nav bar is 80 tall on phone and tablet (Figma 3195:14387 / 712:10084),
@@ -346,8 +373,8 @@ img {
     padding: var(--spacing-1) var(--spacing-4);   /* 4 / 16 */
     border-radius: var(--radius-16);
     font-family: var(--font-body);
-    font-size: 18px;
-    line-height: 1.4;
+    font-size: var(--type-body-2-size);  /* Body 2 */
+    line-height: var(--type-body-2-lh);
   }
 }
 
@@ -399,8 +426,8 @@ img {
     background: var(--tab-color);
     clip-path: path("M 16 16 C 16 7.16 23.16 0 32 0 L 91 0 C 99.84 0 107 7.16 107 16 L 107 28 C 107 36.84 99.84 44 91 44 L 32 44 C 23.16 44 16 36.84 16 28 Z");
     font-family: var(--font-body);
-    font-size: 18px;
-    line-height: 1.4;
+    font-size: var(--type-body-2-size);  /* Body 2 */
+    line-height: var(--type-body-2-lh);
     color: var(--black-500);
   }
   /* Non-selected tabs are already pills, so hover only changes colour. This
@@ -464,8 +491,12 @@ img {
 /* hero folder (viewport, backButton)
      |- Back button   optional, a .link with a leading arrow
      |- Title
-     |- Content slot  <- .hero-content--text | --image | --event-meta
-                         (Figma "hero folder content" 3613:21165)
+     |- Content slot  <- .hero-content--text | --image | --text-image
+                         | --event-meta
+                         (Figma "hero folder content" 3613:21165; the
+                         variants are named text, image, text+image and
+                         event meta — "+" and spaces become "-" in the
+                         class, as --event-meta already does)
    The panel takes the page accent, so a page only has to set
    --selected-tab-color on <body>; orange is the :root default. */
 .hero-folder {
@@ -480,6 +511,13 @@ img {
   .hero-folder { padding-bottom: var(--spacing-48); }               /* below 192 */
 }
 
+/* Dark panel: black fill with white title and back link, as the Join us
+   hero. The --text-image content variant is already white-on-dark, so the
+   two are meant to be used together. */
+.hero-folder--dark .hero-folder__panel { background: var(--black-500); }
+.hero-folder--dark .hero-folder__title { color: var(--white); }
+.hero-folder--dark .hero-folder__title h1 { color: var(--white); }
+
 .hero-folder__panel {
   display: flex;
   flex-direction: column;
@@ -492,7 +530,7 @@ img {
 }
 @media (min-width: 750px) {
   .hero-folder__panel {
-    min-height: 400px;                   /* the frame's dev annotation */
+    min-height: 300px;                   /* the frame's dev annotation */
     padding: var(--spacing-4) var(--spacing-6) var(--spacing-6);   /* 16 / 24 / 24 */
     border-radius: var(--radius-32);     /* tablet: 32 */
   }
@@ -533,8 +571,8 @@ img {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 41px;                       /* H4 */
-  line-height: 1.2;
+  font-size: var(--type-h4-size);  /* H4 */
+  line-height: var(--type-h4-lh);
   text-wrap: pretty;
   color: var(--ink);
 }
@@ -544,13 +582,21 @@ img {
 }
 
 @media (min-width: 1281px) {
+  /* The panel spans the xl tier, so the title sits straight on the page
+     grid — its 12 columns, back link and headline both on cols 2-11 —
+     rather than being pushed in by a padding. */
   .hero-folder__title {
-    gap: var(--spacing-6);               /* 24, back button -> title */
-    padding: var(--spacing-16) 118px;    /* py 64 / px 118 */
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--spacing-10);       /* 40 — xl gutter */
+    row-gap: var(--spacing-6);           /* 24, back button -> title */
+    padding: var(--spacing-16) 0;        /* py 64 */
   }
+  .hero-folder__title > * { grid-column: 2 / span 10; }
+  .hero-folder__title .link { justify-self: start; }   /* hug the label */
   .hero-folder__title h1 {
-    font-size: 91px;                     /* H2 */
-    line-height: 91px;
+    font-size: var(--type-h2-size);  /* H2 */
+    line-height: var(--type-h2-lh);
   }
 }
 
@@ -560,13 +606,32 @@ img {
   align-items: flex-start;
 }
 
+/* Every content variant that carries an image shares one corner ramp:
+   8 on phone, 16 on tablet, 24 on desktop. Kept in one place so the
+   variants cannot drift apart. */
+.hero-content--image img,
+.hero-content--text-image img,
+.hero-content__image {
+  border-radius: var(--radius-8);                  /* phone: 8 */
+}
+@media (min-width: 750px) {
+  .hero-content--image img,
+  .hero-content--text-image img,
+  .hero-content__image { border-radius: var(--radius-16); }   /* tablet: 16 */
+}
+@media (min-width: 1281px) {
+  .hero-content--image img,
+  .hero-content--text-image img,
+  .hero-content__image { border-radius: var(--radius-24); }   /* desktop: 24 */
+}
+
 /* Content: text */
 .hero-content--text p {
   flex: 1 1 auto;
   margin: 0;
   font-family: var(--font-body);
-  font-size: 21px;                       /* H6 */
-  line-height: normal;
+  font-size: var(--type-h6-size);  /* H6 */
+  line-height: var(--type-h6-lh);
   color: var(--black-500);
 }
 @media (min-width: 750px) {
@@ -574,16 +639,24 @@ img {
     flex: none;
     width: 559px;                        /* the variant's dev annotation */
     max-width: 100%;
-    font-size: 27px;                     /* H5 */
+    font-size: var(--type-h5-size);  /* H5 */
+    line-height: var(--type-h5-lh);
     text-wrap: pretty;
   }
 }
 @media (min-width: 1281px) {
-  .hero-content--text { padding: 0 118px; }
+  /* Straight on the page grid, as the title: the variant's 1010 dev width
+     is 9 columns, so the paragraph runs cols 2-10. */
+  .hero-content--text {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--spacing-10);       /* 40 — xl gutter */
+  }
   .hero-content--text p {
-    width: 1010px;
-    font-size: 41px;                     /* H4 */
-    line-height: 1.2;
+    grid-column: 2 / span 9;
+    width: auto;                         /* the grid sizes it now */
+    font-size: var(--type-h4-size);  /* H4 */
+    line-height: var(--type-h4-lh);
   }
 }
 
@@ -593,10 +666,62 @@ img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: var(--radius-24);
 }
 @media (min-width: 1281px) {
   .hero-content--image { padding: 0 var(--spacing-10); }   /* 40 */
+}
+
+/* Content: "text+image" variant — text beside a 4:3 image.
+   Text left, image right from md up; phone stacks text over image. The two
+   gaps the design calls for are the grid tiers' own gutters (24 at md, 40 at
+   xl), so the slot is a grid of the tier's columns rather than a flex row
+   with a hand-set gap: the text takes 5 of 8 (tablet) / 6 of 12 (desktop)
+   and the image takes what is left. Phone is one 4-col stack, 40 apart.
+   White text, so the panel needs a dark accent (--hero-accent). */
+.hero-content--text-image {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--spacing-4);          /* 16 — phone gutter */
+  row-gap: var(--spacing-10);            /* 40 — text -> image */
+  align-items: start;
+}
+.hero-content--text-image p {
+  grid-column: span 4;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--type-body-2-size);  /* Body 2 */
+  line-height: var(--type-body-2-lh);
+  color: var(--white);
+}
+.hero-content--text-image img {
+  grid-column: span 4;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+@media (min-width: 750px) {
+  .hero-content--text-image {
+    grid-template-columns: repeat(8, 1fr);
+    column-gap: var(--spacing-6);        /* 24 — md gutter */
+  }
+  .hero-content--text-image p   { grid-column: span 5; }
+  .hero-content--text-image img { grid-column: span 3; }   /* the rest of the row */
+}
+@media (min-width: 1281px) {
+  /* No inset and no grid of its own: the panel's content box already spans
+     the xl tier, so the slot is that tier's 12 columns and the content sits
+     straight on the page grid — text on cols 2-7, image on cols 8-11
+     (426x320 at 1440, the same 4-column image the testimonial uses). */
+  .hero-content--text-image {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--spacing-10);       /* 40 — xl gutter */
+  }
+  .hero-content--text-image p {
+    grid-column: 2 / span 6;
+    font-size: var(--type-h5-size);  /* H5 */
+    line-height: var(--type-h5-lh);
+  }
+  .hero-content--text-image img { grid-column: 8 / span 4; }
 }
 
 /* Content: event meta — badge + labelled details beside the event image.
@@ -619,8 +744,8 @@ img {
 @media (min-width: 750px) {
   .hero-content__meta .badge {
     padding: var(--spacing-3) var(--spacing-6);
-    font-size: 18px;
-    line-height: 1.4;
+    font-size: var(--type-body-2-size);  /* Body 2 */
+    line-height: var(--type-body-2-lh);
   }
 }
 
@@ -636,8 +761,8 @@ img {
   gap: 14px;
   margin: 0;
   font-family: var(--font-body);
-  font-size: 16px;                       /* Body 3 */
-  line-height: normal;
+  font-size: var(--type-body-3-size);  /* Body 3 */
+  line-height: var(--type-body-3-lh);
   color: var(--black-500);
 }
 .hero-content__label img {
@@ -650,19 +775,28 @@ img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: var(--radius-24);
 }
 
 @media (min-width: 1281px) {
+  /* Straight on the page grid, as the title: the meta column runs cols 2-5
+     and the image cols 6-11, so the pair ends on the same line the title
+     does rather than bleeding out to the page margin. */
   .hero-content--event-meta {
-    flex-direction: row;
-    gap: var(--spacing-10);
-    padding: 0 var(--spacing-10) 0 118px;   /* pl 118 / pr 40 */
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--spacing-10);       /* 40 — xl gutter */
+    padding: 0;
   }
-  .hero-content__meta { flex: none; width: 425px; }
-  .hero-content__label { font-size: 18px; line-height: 1.4; }   /* Body 2 */
+  .hero-content__meta {
+    grid-column: 2 / span 4;
+    width: auto;                         /* the grid sizes it now */
+  }
+  .hero-content__label { font-size: var(--type-body-2-size); line-height: var(--type-body-2-lh); }  /* Body 2 */
   .hero-content__label img { width: 24px; height: 24px; }
-  .hero-content--event-meta .hero-content__image { flex: 1 1 0; min-width: 0; }
+  .hero-content--event-meta .hero-content__image {
+    grid-column: 6 / span 6;
+    min-width: 0;
+  }
 }
 
 /* ---- Large text (Figma "large text" 712:9585 desktop / 3187:13324 tablet /
@@ -689,15 +823,15 @@ img {
 }
 
 .large-text__lead {
-  font-size: 21px;
-  line-height: normal;
+  font-size: var(--type-h6-size);  /* H6 */
+  line-height: var(--type-h6-lh);
   color: var(--black-500);
 }
 
 .large-text__body {
-  font-size: 16px;
-  line-height: normal;
-  color: var(--black-200);                         /* #6b6b6b, black 200 */
+  font-size: var(--type-body-3-size);  /* Body 3 */
+  line-height: var(--type-body-3-lh);
+  color: var(--black-200);                         /* #6A6A6B, black 200 */
 }
 
 .large-text__body a {
@@ -717,13 +851,14 @@ img {
   }
   .large-text__lead {
     grid-column: span 7;
-    font-size: 27px;
+    font-size: var(--type-h5-size);  /* H5 */
+    line-height: var(--type-h5-lh);
     text-wrap: pretty;
   }
   .large-text__body {
     grid-column: span 5;
-    font-size: 18px;
-    line-height: 1.4;
+    font-size: var(--type-body-2-size);  /* Body 2 */
+    line-height: var(--type-body-2-lh);
   }
 }
 
@@ -742,13 +877,13 @@ img {
   }
   .large-text__lead {
     grid-column: 2 / span 8;
-    font-size: 41px;
-    line-height: 1.2;
+    font-size: var(--type-h4-size);  /* H4 */
+    line-height: var(--type-h4-lh);
   }
   .large-text__body {
     grid-column: 2 / span 5;
-    font-size: 21px;
-    line-height: 1.4;
+    font-size: var(--type-body-1-size);  /* Body 1 */
+    line-height: var(--type-body-1-lh);
   }
 }
 
@@ -764,8 +899,8 @@ img {
   margin: 0 0 var(--spacing-16);                  /* 64 gap -> grid */
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 27px;                                /* H5 (phone) */
-  line-height: normal;
+  font-size: var(--type-h5-size);  /* H5 */
+  line-height: var(--type-h5-lh);
   color: var(--black-500);
 }
 
@@ -816,17 +951,17 @@ img {
 
 .member__name {
   margin: 0;
-  font-size: 21px;                           /* H6 */
+  font-size: var(--type-h6-size);  /* H6 */
   font-weight: 400;
-  line-height: normal;
+  line-height: var(--type-h6-lh);
   color: var(--black-500);
 }
 
 .member__role {
   margin: 0;
-  font-size: 21px;                           /* Body 1 */
-  line-height: 1.4;
-  color: var(--black-200);                   /* #6b6b6b, black 200 */
+  font-size: var(--type-body-1-size);  /* Body 1 */
+  line-height: var(--type-body-1-lh);
+  color: var(--black-200);                   /* #6A6A6B, black 200 */
 }
 
 .member__social {                            /* 48x48 icon button */
@@ -847,7 +982,7 @@ img {
 /* Tablet (md 750 – <xl): 8-col tier → member span 4 = 2 across. */
 @media (min-width: 750px) {
   .members { padding: 0 var(--spacing-10) var(--spacing-32); }  /* px 40, pb 128 */
-  .members__heading { font-size: 41px; line-height: 1.2; }   /* H4 */
+  .members__heading { font-size: var(--type-h4-size); line-height: var(--type-h4-lh); }  /* H4 */
   .members__grid {
     grid-template-columns: repeat(8, 1fr);
     column-gap: var(--spacing-6);                   /* 24 */
@@ -869,8 +1004,8 @@ img {
       + (100% - 2 * var(--spacing-10) - 11 * var(--spacing-10)) / 12
       + var(--spacing-10)
     );
-    font-size: 61px;                                /* H3 */
-    line-height: normal;
+    font-size: var(--type-h3-size);  /* H3 */
+    line-height: var(--type-h3-lh);
     color: var(--black-500);
   }
   .members__grid {
@@ -880,8 +1015,8 @@ img {
   }
   .member { gap: var(--spacing-6); }                 /* 24 */
   .member__text { padding-top: var(--spacing-1); }   /* 4 */
-  .member__name { font-size: 27px; }                 /* H5 */
-  .member__role { font-size: 27px; line-height: normal; }
+  .member__name { font-size: var(--type-h5-size); line-height: var(--type-h5-lh); }  /* H5 */
+  .member__role { font-size: var(--type-h5-size); line-height: var(--type-h5-lh); }  /* H5 */
 }
 
 /* ============================================================
@@ -906,15 +1041,15 @@ img {
   border-radius: var(--radius-16);
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;                    /* size S */
-  line-height: normal;
+  font-size: var(--type-link-2-size);  /* Link 2 */
+  line-height: var(--type-link-2-lh);
   color: inherit;
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.link--m { font-size: 18px; }         /* size M */
+.link--m { font-size: var(--type-link-1-size); line-height: var(--type-link-1-lh); }  /* Link 1 */
 
 .link:hover,
 .link:active {
@@ -929,7 +1064,7 @@ img {
 }
 
 .link[aria-disabled="true"] {
-  color: var(--black-200);            /* #6b6b6b */
+  color: var(--black-200);            /* #6A6A6B */
   text-decoration: none;
   pointer-events: none;
 }
@@ -1025,8 +1160,8 @@ img {
 
 .footer__copy {
   margin: 0;
-  font-size: 16px;
-  line-height: normal;
+  font-size: var(--type-body-3-size);  /* Body 3 */
+  line-height: var(--type-body-3-lh);
   color: inherit;                 /* credits block colour (black 300) */
 }
 
@@ -1043,10 +1178,10 @@ img {
   align-items: flex-end;
   gap: var(--spacing-6);          /* 24 — webdesign block -> copyright */
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: normal;
+  font-size: var(--type-body-3-size);  /* Body 3 */
+  line-height: var(--type-body-3-lh);
   text-align: right;
-  color: var(--black-300);        /* #444444, black 300 */
+  color: var(--black-300);        /* #404144, black 300 */
 }
 
 /* The credit line itself ("Webdesign with ❤️ by <names>"): two spans that
@@ -1189,14 +1324,14 @@ img {
 /* Each bar is a track; an ::after fill scales 0 → 1 over one slide interval. */
 .hero-tab__bar {
   position: relative;
-  background: rgba(255, 255, 255, 0.56); /* default/inactive bar */
+  background: var(--white-56);           /* default/inactive bar */
   overflow: hidden;
 }
 .hero-tab__bar::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: #ffffff;
+  background: var(--white);
   transform: scaleX(0);
   transform-origin: left center;
 }
@@ -1212,10 +1347,10 @@ img {
 }
 
 .hero-tab__label {
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--white-40);
   transition: color 0.3s ease;
 }
-.hero-tab.is-active .hero-tab__label { color: #ffffff; }
+.hero-tab.is-active .hero-tab__label { color: var(--white); }
 
 /* ============================================================
    Utility — hide scrollbar on horizontal scrollers
@@ -1282,25 +1417,42 @@ img {
   border-radius: var(--radius-40);
   background: var(--white);
   color: var(--black-500);
-  box-shadow: 0 4px 80px 40px rgba(255, 255, 255, 0.16);
+  --dialog-glow: 0 4px 80px 40px rgba(255, 255, 255, 0.16);
+  box-shadow: var(--dialog-glow);
   overflow: hidden; /* content wrapper handles scrolling */
 }
 
 /* Scrim + backdrop-blur behind the modal */
 .manifesto-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.72);
+  background: var(--scrim);
   backdrop-filter: blur(12.3px);
   -webkit-backdrop-filter: blur(12.3px);
+}
+
+/* Sheet wrapper. At md+ it is a pass-through box; on phone it becomes the
+   white sheet and holds the scroller off its right edge. */
+.manifesto-dialog__sheet {
+  height: 100%;
 }
 
 .manifesto-dialog__content {
   height: 100%;
   overflow-y: auto;
   padding-right: var(--spacing-2); /* gap between text and the 8px scrollbar */
-  /* Custom thin scrollbar (Figma: 8px, #dbdbdb thumb, pill radius). */
+  /* Custom thin scrollbar (Figma: 8px, #D9DADB thumb, pill radius). */
   scrollbar-width: thin;
-  scrollbar-color: var(--black-20) transparent; /* #dbdbdb */
+  scrollbar-color: var(--black-20) transparent; /* #D9DADB */
 }
+/* Opening the sheet moves focus to the scroll area (on phone the close
+   button is display:none, so it is the first focusable thing, and a
+   scrollable box is focusable in its own right). Engines paint their
+   default blue ring on it — drop it: these are containers that only ever
+   receive focus programmatically, and the controls inside keep theirs. */
+.manifesto-dialog:focus,
+.manifesto-dialog__content:focus {
+  outline: none;
+}
+
 .manifesto-dialog__content::-webkit-scrollbar {
   width: 8px;
 }
@@ -1308,7 +1460,7 @@ img {
   background: transparent;
 }
 .manifesto-dialog__content::-webkit-scrollbar-thumb {
-  background: var(--black-20); /* #dbdbdb */
+  background: var(--black-20); /* #D9DADB */
   border-radius: 200px;
 }
 
@@ -1322,16 +1474,16 @@ img {
 .manifesto-dialog__title {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 41px;
-  line-height: 1;
+  font-size: var(--type-h4-size);  /* H4 */
+  line-height: var(--type-h4-lh);
   color: var(--black-500);
 }
 .manifesto-dialog__subtitle {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 27px;
-  line-height: 1;
-  color: #6b6b6b;
+  font-size: var(--type-h5-size);  /* H5 */
+  line-height: var(--type-h5-lh);
+  color: var(--black-200);   /* black 200 */
 }
 
 .manifesto-dialog__section {
@@ -1342,37 +1494,26 @@ img {
 .manifesto-dialog__heading {
   margin: 0 0 var(--spacing-6);
   font-family: var(--font-display);
-  font-size: 21px;
-  line-height: 1.4;
+  font-size: var(--type-h6-size);  /* H6 */
+  line-height: var(--type-h6-lh);
   color: var(--black-400);
 }
 .manifesto-dialog__section p {
   margin: 0 0 var(--spacing-4);
   font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 1.5;
-  color: #6b6b6b;
+  font-size: var(--type-body-2-size);  /* Body 2 */
+  line-height: var(--type-body-2-lh);
+  color: var(--black-200);   /* black 200 */
 }
 .manifesto-dialog__section p:last-child { margin-bottom: 0; }
 
+/* Close — the tertiary icon button component (48x48, radius/16); this class
+   only places it. */
 .manifesto-dialog__close {
   position: absolute;
   top: var(--spacing-10);
   right: var(--spacing-10);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-16);
-  background: transparent;
-  color: var(--black-500);
-  cursor: pointer;
-  transition: background 0.15s ease;
 }
-.manifesto-dialog__close:hover { background: rgba(0, 0, 0, 0.06); }
 
 /* Tablet (md–<xl): narrower modal, tighter padding. */
 @media (max-width: 1280px) {
@@ -1387,6 +1528,11 @@ img {
 /* Phone (< sm, i.e. up to the sm breakpoint): scrollable bottom sheet
    pinned to the bottom edge. 481px+ uses the centered modal. */
 @media (max-width: 480px) {
+  /* The sheet is no longer the dialog itself. The dialog becomes a
+     transparent bottom-anchored stack: close button on the scrim, the white
+     sheet 8 below it. The button has to sit INSIDE <dialog> — showModal()
+     puts the dialog in the top layer, so a button in the page DOM would be
+     painted under the ::backdrop and be inert. */
   .manifesto-dialog {
     position: fixed;
     left: 0;
@@ -1397,12 +1543,14 @@ img {
     width: 100%;
     max-width: 100%;
     height: auto;
-    max-height: 70vh;        /* fallback for browsers without dvh */
-    max-height: 70dvh;       /* dynamic viewport: excludes the mobile toolbar.
-                                Never taller than 70% so a 30% scrim strip
-                                stays tappable above the sheet. */
-    padding: var(--spacing-4) var(--spacing-4) var(--spacing-10); /* 16 / 16 / 40 */
-    border-radius: var(--radius-24) var(--radius-24) 0 0;        /* top corners only */
+    max-height: none;        /* the cap moved to the sheet */
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+    box-shadow: none;        /* the glow belongs to the sheet, not the stack:
+                                on the transparent container it haloes the
+                                close button and the gap above the sheet */
   }
   /* Only flex-lay-out the sheet when OPEN — otherwise `display:flex` would
      override the UA `dialog:not([open]){display:none}` and show it on load. */
@@ -1410,21 +1558,54 @@ img {
     display: flex;             /* content fills + scrolls within max-height */
     flex-direction: column;
   }
+  /* The sheet. 70dvh keeps a scrim strip tappable above it; the button and
+     its 8 gap sit outside that cap. Its only padding is the 8 on the right
+     that holds the scroll area — and so the scrollbar — off the edge; the
+     copy's own inset lives on the scroller. */
+  .manifesto-dialog__sheet {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    max-height: 70vh;          /* fallback for browsers without dvh */
+    max-height: 70dvh;         /* dynamic viewport: excludes the mobile toolbar */
+    padding-right: var(--spacing-1);                /* 4 — scrollbar inset */
+    border-radius: var(--radius-24) var(--radius-24) 0 0;   /* top corners only */
+    background: var(--white);
+    box-shadow: var(--dialog-glow);
+    overflow: hidden;          /* clip the scroller to the rounded corners */
+  }
   .manifesto-dialog__content {
     height: auto;
     flex: 1 1 auto;
     min-height: 0;             /* allow the scroll area to shrink below content */
-    padding-right: 0;
+    /* 12 right + the sheet's 4 puts the copy 16 in, matching the left. */
+    padding: var(--spacing-4) var(--spacing-3) var(--spacing-4) var(--spacing-4);
   }
   .manifesto-dialog__header {
     gap: var(--spacing-2);                /* 8 title -> subtitle */
     margin-bottom: var(--spacing-10);     /* 40 to first section */
   }
-  .manifesto-dialog__title { font-size: 27px; }
-  .manifesto-dialog__subtitle { font-size: 21px; line-height: 1.4; }
+  .manifesto-dialog__title { font-size: var(--type-h5-size); line-height: var(--type-h5-lh); }  /* H5 */
+  .manifesto-dialog__subtitle { font-size: var(--type-h6-size); line-height: var(--type-h6-lh); }  /* H6 */
   .manifesto-dialog__section { margin-bottom: var(--spacing-10); } /* 40 between blocks */
-  .manifesto-dialog__section p { font-size: 16px; }
-  .manifesto-dialog__close { display: none; }  /* close via backdrop tap / Esc */
+  .manifesto-dialog__section p { font-size: var(--type-body-3-size); line-height: var(--type-body-3-lh); }  /* Body 3 */
+  /* Above the sheet, on the scrim: the button's dark-theme colours, since
+     the component's light tertiary would be black-on-black here. The
+     specificity beats .btn--tertiary.btn--icon, which is defined later. */
+  .manifesto-dialog__close {
+    order: 0;
+    position: static;
+    align-self: flex-end;
+    margin: 0 var(--spacing-4) var(--spacing-2) 0;   /* right 16, 8 above the sheet */
+  }
+  .manifesto-dialog[open] .manifesto-dialog__close { color: var(--white); }
+  .manifesto-dialog[open] .manifesto-dialog__close:hover,
+  .manifesto-dialog[open] .manifesto-dialog__close:active {
+    background: var(--grey-10);
+    color: var(--black-500);
+  }
 }
 
 /* ============================================================
@@ -1439,7 +1620,7 @@ img {
   position: relative;
   overflow: hidden;                          /* clips the countdown bar */
   border-radius: var(--radius-16);
-  background: var(--grey-10);                 /* Default: black 10 #f5f5f5 */
+  background: var(--grey-10);                 /* Default: black 10 #F5F5F5 */
   transition: background 0.3s ease;
 }
 .vtab[aria-expanded="true"] { background: var(--green-10); }   /* open/active */
@@ -1474,22 +1655,37 @@ img {
   font-family: var(--font-body);
 }
 .vtab__title {
-  font-size: 21px;                            /* H6 (phone/tablet) */
-  line-height: normal;
+  font-size: var(--type-h6-size);  /* H6 */
+  line-height: var(--type-h6-lh);
   color: var(--black-500);
 }
 .vtab__desc {
   margin: 0;
-  font-size: 16px;                            /* Body 3 (phone/tablet) */
-  line-height: 1.4;
+  font-size: var(--type-body-3-size);  /* Body 3 */
+  line-height: var(--type-body-3-lh);
   color: var(--black-500);
   display: none;                              /* only the open tab shows it */
 }
 .vtab[aria-expanded="true"] .vtab__desc { display: block; }
+
+/* Keyboard focus — approach tabs and partner cards alike. The toggle button
+   fills the tab, and the tab's overflow:hidden (it clips the countdown bar)
+   would swallow the site-wide outline drawn 2px outside the button. So the
+   ring is drawn on the tab itself, 2px inset, which also keeps it on the
+   radius. State-independent: default, hover, pressed, open and countdown
+   all show it. The transparent outline keeps a ring in forced-colours. */
+.vtab__btn:focus-visible,
+.card__head:focus-visible { outline: none; }
+.vtab:has(> .vtab__btn:focus-visible),
+.card:has(.card__head:focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--focus);
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
 @media (min-width: 1281px) {
   .vtab__btn { padding: var(--spacing-6); }   /* 24 */
-  .vtab__title { font-size: 27px; }           /* H5 */
-  .vtab__desc { font-size: 18px; }            /* Body 2 */
+  .vtab__title { font-size: var(--type-h5-size); line-height: var(--type-h5-lh); }  /* H5 */
+  .vtab__desc { font-size: var(--type-body-2-size); line-height: var(--type-body-2-lh); }  /* Body 2 */
 }
 
 /* ============================================================
@@ -1513,24 +1709,24 @@ img {
   border-radius: var(--radius-full);
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 21px;                              /* Body 1 */
-  line-height: 1.4;
+  font-size: var(--type-body-1-size);  /* Body 1 */
+  line-height: var(--type-body-1-lh);
   color: var(--black-500);
   white-space: nowrap;
 }
 
-.badge--m { font-size: 18px; }                  /* Body 2, same padding */
+.badge--m { font-size: var(--type-body-2-size); line-height: var(--type-body-2-lh); }  /* Body 2 */
 
 .badge--s {
   padding: var(--spacing-2) var(--spacing-4);   /* 8 / 16 */
-  font-size: 16px;                              /* Body 3 */
-  line-height: normal;
+  font-size: var(--type-body-3-size);  /* Body 3 */
+  line-height: var(--type-body-3-lh);
 }
 
 .badge--xs {
   padding: var(--spacing-1) var(--spacing-3);   /* 4 / 12 */
-  font-size: 14px;                              /* Body 4 */
-  line-height: normal;
+  font-size: var(--type-body-4-size);  /* Body 4 */
+  line-height: var(--type-body-4-lh);
 }
 
 .badge--dark {
@@ -1561,8 +1757,8 @@ img {
   background: transparent;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 21px;                              /* Body 1 */
-  line-height: 1.4;
+  font-size: var(--type-body-1-size);  /* Body 1 */
+  line-height: var(--type-body-1-lh);
   color: var(--black-500);
   white-space: nowrap;
   transition: background 0.2s ease;
@@ -1571,22 +1767,22 @@ img {
 .chip--m {
   gap: var(--spacing-2);                        /* 8 */
   padding: var(--spacing-3) var(--spacing-6);   /* 12 / 24 */
-  font-size: 18px;                              /* Body 2 */
-  line-height: 1.4;
+  font-size: var(--type-body-2-size);  /* Body 2 */
+  line-height: var(--type-body-2-lh);
 }
 
 .chip--s {
   gap: var(--spacing-2);                        /* 8 */
   padding: var(--spacing-2) var(--spacing-4);   /* 8 / 16 */
-  font-size: 16px;                              /* Body 3 */
-  line-height: normal;
+  font-size: var(--type-body-3-size);  /* Body 3 */
+  line-height: var(--type-body-3-lh);
 }
 
 .chip--xs {
   gap: var(--spacing-1);                        /* 4 */
   padding: var(--spacing-1) var(--spacing-3);   /* 4 / 12 */
-  font-size: 14px;                              /* Body 4 */
-  line-height: normal;
+  font-size: var(--type-body-4-size);  /* Body 4 */
+  line-height: var(--type-body-4-lh);
 }
 
 .chip--dark {
@@ -1600,21 +1796,22 @@ img {
 .chip--scale {                                  /* S */
   gap: var(--spacing-2);                        /* 8 */
   padding: var(--spacing-2) var(--spacing-4);   /* 8 / 16 */
-  font-size: 16px;
-  line-height: normal;
+  font-size: var(--type-body-3-size);  /* Body 3 */
+  line-height: var(--type-body-3-lh);
 }
 .chip--scale .chip__icon { width: 16px; height: 16px; }
 @media (min-width: 750px) {
   .chip--scale {                                /* M */
     padding: var(--spacing-3) var(--spacing-6); /* 12 / 24 */
-    font-size: 18px;
-    line-height: 1.4;
+    font-size: var(--type-body-2-size);  /* Body 2 */
+    line-height: var(--type-body-2-lh);
   }
 }
 @media (min-width: 1281px) {
   .chip--scale {                                /* L */
     gap: var(--spacing-3);                      /* 12 */
-    font-size: 21px;
+    font-size: var(--type-body-1-size);  /* Body 1 */
+    line-height: var(--type-body-1-lh);
   }
   .chip--scale .chip__icon { width: 20px; height: 20px; }
 }
@@ -1656,10 +1853,10 @@ a.chip:hover,
 
 /* Molecule "list item" (Figma 1032:13332). A row is its own column:
    data (title + date) then a 2px divider sitting 16px above the item's
-   bottom edge. Divider = black 10 (#f5f5f5) default, black on hover.
+   bottom edge. Divider = black 10 (#F5F5F5) default, black on hover.
    Phone = size M (615:8388): Body 2 18px, py8, data->divider gap16, title
    sans/lh1.5, date mono/lh-normal/w120, BOTH title + date black, data row
-   no gap. tablet+ = size L: Body 1 21px, py16/gap24, sans date #6b6b6b. */
+   no gap. tablet+ = size L: Body 1 21px, py16/gap24, sans date #6A6A6B. */
 .project-row {
   display: flex;
   flex-direction: column;
@@ -1674,8 +1871,8 @@ a.chip:hover,
   gap: var(--spacing-0);                  /* M: no gap (title flexes) */
   width: 100%;
   font-family: var(--font-body);
-  font-size: 18px;                        /* Body 2 (M) */
-  line-height: 1.5;
+  font-size: var(--type-body-2-size);  /* Body 2 */
+  line-height: var(--type-body-2-lh);
   white-space: nowrap;
 }
 .project-row__title {
@@ -1690,13 +1887,13 @@ a.chip:hover,
   min-width: 120px;                       /* M: w120 */
   text-align: right;
   font-family: var(--font-mono, "IBM Plex Mono"), ui-monospace, monospace;
-  line-height: normal;                    /* M date */
-  color: var(--black-200);                /* #6b6b6b, black 200 */
+  line-height: var(--type-body-2-lh);     /* M date, Body 2 */
+  color: var(--black-200);                /* #6A6A6B, black 200 */
 }
 .project-row__divider {
   height: 2px;
   width: 100%;
-  background: var(--grey-10);             /* black 10 #f5f5f5 */
+  background: var(--grey-10);             /* black 10 #F5F5F5 */
   transition: background 0.2s ease;
 }
 /* Hovered state only on desktop (xl) — phone/tablet are touch, no hover. */
@@ -1712,12 +1909,12 @@ a.chip:hover,
     gap: var(--spacing-6);                /* 24 */
     padding: var(--spacing-4) 0;          /* 16 vertical */
   }
-  .project-row__data { font-size: 21px; line-height: 1.4; }  /* Body 1 */
+  .project-row__data { font-size: var(--type-body-1-size); line-height: var(--type-body-1-lh); }  /* Body 1 */
   .project-row__date {
     min-width: 162px;
     font-family: var(--font-body);        /* L: sans */
     line-height: 1.4;
-    color: var(--black-200);              /* L: #6b6b6b */
+    color: var(--black-200);              /* L: #6A6A6B */
   }
 }
 
@@ -1735,7 +1932,7 @@ a.chip:hover,
   position: relative;                       /* anchors the countdown bar */
   width: 100%;                              /* phone: always full width */
   border-radius: var(--radius-16);          /* radius/16 for every state */
-  background: var(--grey-10);               /* Default: black 10 #f5f5f5 */
+  background: var(--grey-10);               /* Default: black 10 #F5F5F5 */
   overflow: hidden;
   transition: background 0.3s ease, width 0.3s ease;
 }
@@ -1765,10 +1962,10 @@ a.chip:hover,
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
-/* Hover (collapsed cards, pointer devices only): black 20 #dbdbdb. */
+/* Hover (collapsed cards, pointer devices only): black 20 #D9DADB. */
 @media (hover: hover) {
   .card:not([aria-expanded="true"]):hover {
-    background: var(--black-20);             /* black 20 #dbdbdb */
+    background: var(--black-20);             /* black 20 #D9DADB */
   }
 }
 
@@ -1826,8 +2023,8 @@ a.chip:hover,
   display: block;
   width: 100%;
   font-family: var(--font-body);
-  font-size: 21px;                          /* H6 (phone/tablet) */
-  line-height: normal;
+  font-size: var(--type-h6-size);  /* H6 */
+  line-height: var(--type-h6-lh);
   color: var(--black-500);
 }
 
@@ -1837,8 +2034,8 @@ a.chip:hover,
   width: 100%;
   padding: 0 var(--spacing-6);              /* px24 */
   font-family: var(--font-body);
-  font-size: 16px;                          /* Body 3 (phone/tablet) */
-  line-height: normal;
+  font-size: var(--type-body-3-size);  /* Body 3 */
+  line-height: var(--type-body-3-lh);
   color: var(--black-500);
 }
 .card__image {
@@ -1881,12 +2078,190 @@ a.chip:hover,
   .card:not([aria-expanded="true"]) { height: auto; }
   .card[aria-expanded="true"] { width: 100%; }
   .card__content { gap: var(--spacing-10); align-items: flex-start; }   /* 40 */
-  .card__title { font-size: 41px; line-height: 1.2; max-width: 544px; }
-  .card__desc { font-size: 21px; max-width: 544px; }
+  .card__title { font-size: var(--type-h4-size); line-height: var(--type-h4-lh); max-width: 544px; }  /* H4 */
+  .card__desc { font-size: var(--type-body-1-size); max-width: 544px; line-height: var(--type-body-1-lh); }  /* Body 1 */
   /* Only image cards fix the text column to 592 (544 + px24); text-only
      cards hug their content below the headline. */
   .card[aria-expanded="true"] .card__content:has(.card__media) .card__main { flex: none; width: 592px; }
   .card__image { padding: var(--spacing-6) var(--spacing-6) var(--spacing-6) 0; } /* pr24 py24 */
+}
+
+/* ============================================================
+   Quote — a pulled line, indented from the copy around it
+   ============================================================ */
+/* Type steps H5 on desktop and Body 1 below it; the indent carries the
+   emphasis, so there is no rule or mark. Placement is the caller's job.
+
+     <blockquote class="quote">...</blockquote>
+*/
+.quote {
+  margin: 0;
+  padding: var(--spacing-6) 0 var(--spacing-6) var(--spacing-6);   /* py 24 / pl 24 */
+  font-family: var(--font-body);
+  font-size: var(--type-body-1-size);   /* Body 1 */
+  line-height: var(--type-body-1-lh);
+  color: var(--black-500);
+  /* The opening „ and closing “ hang out of the text block so the glyph
+     edges line up with the copy around it. Safari honours both ends; the
+     fallback below pulls the opening mark by hand. Same technique as
+     .testimonial-quote. */
+  hanging-punctuation: first last;
+}
+/* Chrome/Firefox have no hanging-punctuation yet. Figma hangs the mark by
+   -0.45 x the font size, which as an em is one value for every viewport. */
+@supports not (hanging-punctuation: first) {
+  .quote { text-indent: -0.45em; }
+}
+@media (min-width: 750px) {
+  .quote {
+    padding: var(--spacing-8) 0 var(--spacing-8) var(--spacing-12);  /* py 32 / pl 48 */
+  }
+}
+@media (min-width: 1281px) {
+  .quote {
+    padding: var(--spacing-12) 0 var(--spacing-12) var(--spacing-16); /* py 48 / pl 64 */
+    font-size: var(--type-h5-size);     /* H5 */
+    line-height: var(--type-h5-lh);
+  }
+}
+
+/* ============================================================
+   Member journey — interview section
+   ============================================================ */
+/* A run of question/answer pairs under the hero. The section is the page
+   grid; a single content container is placed on it (cols 2-11 desktop,
+   the full tier on tablet and phone) and the Q&A components stack inside
+   it, 16 apart at every breakpoint. That gap belongs to the container: the
+   section only ever holds the one child, so a row-gap there would render
+   nothing.
+   The container re-states the page columns it covers (10 / 8 / 4 tracks at
+   the tier's gutter, so its tracks ARE the page's), and each Q&A takes the
+   same span the text block component uses: 5 / 6 / 4.
+
+     <section class="interview-section">
+       <div class="interview-section__content">
+         <div class="interview-qa">
+           <p class="interview-qa__question">...</p>
+           <p class="interview-qa__answer">...</p>
+         </div>
+         ...
+       </div>
+     </section>
+*/
+.interview-section {
+  display: grid;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--spacing-4);                    /* 16 gutter */
+  padding: 0 var(--spacing-4) var(--spacing-20);   /* px 16, pb 80 */
+}
+.interview-section__content {
+  grid-column: 1 / span 4;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);           /* the page's own columns */
+  column-gap: var(--spacing-4);                    /* 16 gutter */
+  row-gap: var(--spacing-4);                       /* 16 — between components */
+}
+
+/* One question/answer pair. Both lines share one body style; only the
+   speaker's name is set in the emphasized (SemiBold) cut of it.
+   The explicit column start is what keeps one pair per row — without it
+   two 5-column pairs would pack side by side on desktop. */
+.interview-qa {
+  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);                           /* 8 — question -> answer */
+}
+.interview-qa__question,
+.interview-qa__answer {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--type-body-3-size);              /* Body 3 */
+  line-height: var(--type-body-3-lh);
+  color: var(--black-500);
+}
+.interview-qa__speaker { font-weight: var(--font-weight-emphasized); }
+
+/* A quote dropped between the pairs runs wider than them. */
+.interview-section__content .quote { grid-column: 1 / span 4; }
+
+/* An image dropped between the pairs. 3:2 at every tier; the span is the
+   only thing that changes (6 of the desktop container's 10 tracks, the full
+   width on tablet and phone). Explicit column start, same as .interview-qa,
+   so it always takes a row of its own. */
+.interview-image {
+  grid-column: 1 / span 4;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-24);
+  /* Vertical breathing room: 24 phone / 32 tablet / 40 desktop. It has to
+     be a margin, not padding: aspect-ratio resolves against the border box,
+     so padding would eat 3:2 out of the picture itself and leave the radius
+     rounding a transparent band around square photo corners.
+     Phone 24 / tablet 32 / desktop 48 — the quote's values. */
+  margin-block: var(--spacing-6);        /* 24 */
+}
+
+/* Tablet (md 750 - <xl): 8-col tier, the container takes all of it. */
+@media (min-width: 750px) {
+  .interview-section {
+    grid-template-columns: repeat(8, 1fr);
+    column-gap: var(--spacing-6);                     /* 24 */
+    padding: 0 var(--spacing-10) var(--spacing-32);   /* px 40, pb 128 */
+  }
+  .interview-section__content {
+    grid-column: 1 / span 8;
+    grid-template-columns: repeat(8, 1fr);
+    column-gap: var(--spacing-6);                     /* 24 gutter */
+  }
+  .interview-qa {
+    grid-column: 1 / span 6;
+    gap: var(--spacing-4);                            /* 16 */
+  }
+  .interview-image {
+    grid-column: 1 / span 8;             /* full tier */
+    margin-block: var(--spacing-8);      /* 32 */
+  }
+  .interview-section__content .quote { grid-column: 1 / span 8; }
+  .interview-qa__question,
+  .interview-qa__answer {
+    font-size: var(--type-body-2-size);               /* Body 2 */
+    line-height: var(--type-body-2-lh);
+  }
+}
+
+/* lg tier (941+): same 8 columns, wider gutter. */
+@media (min-width: 941px) {
+  .interview-section,
+  .interview-section__content { column-gap: var(--spacing-8); }   /* 32 */
+}
+
+/* Desktop (xl >= 1281): 12-col tier, the container runs cols 2-11. */
+@media (min-width: 1281px) {
+  .interview-section {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--spacing-10);                    /* 40 */
+    padding: 0 var(--spacing-10) var(--spacing-48);   /* px 40, pb 192 */
+  }
+  .interview-section__content {
+    grid-column: 2 / span 10;
+    grid-template-columns: repeat(10, 1fr);           /* page cols 2-11 */
+    column-gap: var(--spacing-10);                    /* 40 gutter */
+  }
+  .interview-qa  { grid-column: 1 / span 5; }
+  .interview-image {
+    grid-column: 1 / span 7;
+    margin-block: var(--spacing-12);     /* 48 */
+  }
+  .interview-section__content .quote { grid-column: 1 / span 7; }
+  .interview-qa__question,
+  .interview-qa__answer {
+    font-size: var(--type-body-1-size);               /* Body 1 */
+    line-height: var(--type-body-1-lh);
+  }
 }
 
 /* ============================================================
@@ -1902,8 +2277,8 @@ a.chip:hover,
   width: 100%;
   height: 100%;
   padding: var(--spacing-10);              /* 40 (web) */
-  background: var(--card-dark, #121212);   /* black 500 */
-  border: 2px solid var(--black-400);      /* #2b2b2b, black 400 */
+  background: var(--card-dark);            /* off-ramp card fill */
+  border: 2px solid var(--black-400);      /* #28292B, black 400 */
   border-radius: var(--radius-24);
   overflow: hidden;
   display: flex;
@@ -1918,8 +2293,8 @@ a.chip:hover,
   align-items: baseline;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 41px;
-  line-height: 1;
+  font-size: var(--type-h4-size);  /* H4 */
+  line-height: var(--type-h4-lh);
   color: var(--white);
 }
 .journey-step__num {
@@ -1939,9 +2314,9 @@ a.chip:hover,
   flex-direction: column;
   gap: var(--spacing-4);                    /* 16 */
   font-family: var(--font-display);         /* IBM Plex Sans (web) */
-  font-size: 21px;
-  line-height: 1.4;
-  color: var(--black-100);                  /* #949494 */
+  font-size: var(--type-body-1-size);  /* Body 1 */
+  line-height: var(--type-body-1-lh);
+  color: var(--black-100);                  /* #8F9094 */
 }
 .journey-step__tags {
   display: flex;
@@ -1959,12 +2334,12 @@ a.chip:hover,
     padding: var(--spacing-4);               /* 16 */
     gap: var(--spacing-6);                    /* 24 */
   }
-  .journey-step__title { font-size: 21px; }   /* H6 */
+  .journey-step__title { font-size: var(--type-h6-size); line-height: var(--type-h6-lh); }  /* H6 */
   .journey-step__body { gap: var(--spacing-4); } /* 16 (list -> tags) */
   .journey-step__list {
     font-family: var(--font-body);           /* IBM Plex Sans */
-    font-size: 16px;                         /* Body 3 */
-    line-height: normal;
+    font-size: var(--type-body-3-size);  /* Body 3 */
+    line-height: var(--type-body-3-lh);
     gap: var(--spacing-2);                    /* 8 */
   }
   .journey-step__tags {
@@ -1981,9 +2356,10 @@ a.chip:hover,
     padding: var(--spacing-6);                   /* 24 */
     gap: var(--spacing-6);                       /* 24, title -> content */
   }
-  .journey-step__title { font-size: 27px; }      /* H5 */
+  .journey-step__title { font-size: var(--type-h5-size); line-height: var(--type-h5-lh); }  /* H5 */
   .journey-step__list  {
-    font-size: 18px;                             /* Body 2 */
+    font-size: var(--type-body-2-size);  /* Body 2 */
+    line-height: var(--type-body-2-lh);
     gap: var(--spacing-2);                       /* 8 */
   }
   .journey-step__tags { padding-left: var(--spacing-6); }   /* 24 */
@@ -2025,26 +2401,26 @@ a.chip:hover,
 
 .text-block__title {
   margin: 0;
-  font-size: 21px;                /* H6 */
-  line-height: 1.4;
+  font-size: var(--type-h6-size);  /* H6 */
+  line-height: var(--type-h6-lh);
   color: var(--black-500);
 }
 
 .text-block__body {
   margin: 0;
-  font-size: 16px;                /* Body 3 */
-  line-height: normal;
-  color: var(--black-200);        /* #6b6b6b */
+  font-size: var(--type-body-3-size);  /* Body 3 */
+  line-height: var(--type-body-3-lh);
+  color: var(--black-200);        /* #6A6A6B */
 }
 
 @media (min-width: 750px) {
-  .text-block__title { line-height: normal; }
-  .text-block__body { font-size: 18px; line-height: 1.4; }
+  .text-block__title { line-height: var(--type-h6-lh); }   /* H6 */
+  .text-block__body { font-size: var(--type-body-2-size); line-height: var(--type-body-2-lh); }  /* Body 2 */
 }
 
 @media (min-width: 1281px) {
-  .text-block__title { font-size: 27px; text-wrap: pretty; }   /* H5 */
-  .text-block__body { font-size: 21px; line-height: 1.4; }
+  .text-block__title { font-size: var(--type-h5-size); text-wrap: pretty; line-height: var(--type-h5-lh); }  /* H5 */
+  .text-block__body { font-size: var(--type-body-1-size); line-height: var(--type-body-1-lh); }  /* Body 1 */
 }
 
 /* ============================================================
@@ -2069,18 +2445,18 @@ a.chip:hover,
   margin: 0;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 27px;                        /* H5 */
-  line-height: normal;
+  font-size: var(--type-h5-size);  /* H5 */
+  line-height: var(--type-h5-lh);
   text-wrap: pretty;
   color: var(--black-500);
 }
 @media (min-width: 750px) {
-  .section-title__text { font-size: 41px; line-height: 1.2; }        /* H4 */
+  .section-title__text { font-size: var(--type-h4-size); line-height: var(--type-h4-lh); }  /* H4 */
 }
 @media (min-width: 1281px) {
   .section-title__text {
-    font-size: 61px;                      /* H3 */
-    line-height: normal;
+    font-size: var(--type-h3-size);  /* H3 */
+    line-height: var(--type-h3-lh);
     text-wrap: wrap;                      /* the desktop variant sets none */
   }
 }
@@ -2126,12 +2502,12 @@ a.chip:hover,
 .text-large-image__text {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 21px;                        /* H6 */
-  line-height: normal;
+  font-size: var(--type-h6-size);  /* H6 */
+  line-height: var(--type-h6-lh);
   color: var(--black-500);
 }
 @media (min-width: 750px) {
-  .text-large-image__text { font-size: 27px; text-wrap: pretty; }    /* H5 */
+  .text-large-image__text { font-size: var(--type-h5-size); text-wrap: pretty; line-height: var(--type-h5-lh); }  /* H5 */
 }
 
 .text-large-image__image {
@@ -2256,18 +2632,18 @@ a.chip:hover,
   margin: 0;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 27px;                        /* H5 */
-  line-height: normal;
+  font-size: var(--type-h5-size);  /* H5 */
+  line-height: var(--type-h5-lh);
   text-wrap: pretty;
   color: var(--ink);                      /* #1e1e1e */
 }
 @media (min-width: 750px) {
-  .utility-page-title__text { font-size: 41px; line-height: 1.2; }   /* H4 */
+  .utility-page-title__text { font-size: var(--type-h4-size); line-height: var(--type-h4-lh); }  /* H4 */
 }
 @media (min-width: 1281px) {
   .utility-page-title__text {
-    font-size: 91px;                      /* H2 */
-    line-height: 1;                       /* the design sets 91/91 */
+    font-size: var(--type-h2-size);  /* H2 */
+    line-height: var(--type-h2-lh);
     text-wrap: wrap;                      /* the desktop variant sets none */
   }
 }
@@ -2286,7 +2662,7 @@ a.chip:hover,
          <div class="grid grid-cols-4 gap-x-4 gap-y-10 px-4 md:grid-cols-8
                      md:gap-x-6 md:gap-y-16 md:px-10 lg:gap-x-8
                      xl:grid-cols-12 xl:gap-x-10 xl:gap-y-20">
-           <div class="text-block col-span-4 md:col-span-8
+           <div class="text-block col-span-4 md:col-span-6
                        xl:col-span-5 xl:col-start-2">
              <p class="text-block__title">Title</p>
              <p class="text-block__body">...</p>
@@ -2313,8 +2689,8 @@ a.chip:hover,
    line height. Tablet and desktop already match, so only phone is
    restated. Scoped to the section so the other pages are untouched. */
 @media (max-width: 749px) {
-  .section-text-section .text-block__title { line-height: normal; }
-  .section-text-section .text-block__body  { font-size: 18px; line-height: 1.4; }
+  .section-text-section .text-block__title { line-height: var(--type-h6-lh); }   /* H6 */
+  .section-text-section .text-block__body  { font-size: var(--type-body-2-size); line-height: var(--type-body-2-lh); }  /* Body 2 */
 }
 
 /* ============================================================
@@ -2330,7 +2706,7 @@ a.chip:hover,
    rules); no section uses it yet, so it is not implemented here. */
 .faq-item {
   background: transparent;
-  border-bottom: 2px solid var(--grey-10);   /* black 10 — #f5f5f5 */
+  border-bottom: 2px solid var(--grey-10);   /* black 10 — #F5F5F5 */
   transition: border-color 0.25s ease;
 }
 .faq-item:hover,
@@ -2353,8 +2729,8 @@ a.chip:hover,
   flex: 1 1 auto;
   min-width: 0;
   font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 1.4;
+  font-size: var(--type-body-2-size);  /* Body 2 */
+  line-height: var(--type-body-2-lh);
   color: var(--black-500);
 }
 .faq-item__icon {
@@ -2388,15 +2764,15 @@ a.chip:hover,
 /* Tablet — the only change from phone is the title size (Figma 3555:17934
    tablet vs 826:10518 phone: 77 vs 73 tall, which is 21/1.4 vs 18/1.4). */
 @media (min-width: 750px) and (max-width: 1280px) {
-  .faq-item__title { font-size: 21px; }
+  .faq-item__title { font-size: var(--type-h6-size); line-height: var(--type-h6-lh); }  /* H6 */
 }
 
 /* Size L — desktop (xl 1281+). */
 @media (min-width: 1281px) {
   .faq-item__head { padding: var(--spacing-8) 0; }   /* 32 */
   .faq-item__title {
-    font-size: 27px;
-    line-height: normal;
+    font-size: var(--type-h5-size);  /* H5 */
+    line-height: var(--type-h5-lh);
     text-wrap: pretty;
   }
   .faq-item__head[aria-expanded="true"] + .faq-item__body {
@@ -2431,7 +2807,7 @@ a.chip:hover,
   color: var(--black-500);
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 18px;
+  font-size: var(--type-body-2-size);  /* Body 2 */
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
@@ -2467,7 +2843,7 @@ a.chip:hover,
   padding: var(--spacing-6) var(--spacing-8);        /* spacing/6 & spacing/8 */
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 21px;
+  font-size: var(--type-body-1-size);  /* Body 1 */
   line-height: 1.4;
 }
 .btn--l .btn__icon {
@@ -2481,7 +2857,7 @@ a.chip:hover,
 .btn--xs {
   border-radius: var(--radius-8);        /* radius/8 */
   padding: var(--spacing-2) var(--spacing-3);
-  font-size: 16px;
+  font-size: var(--type-body-3-size);  /* Body 3 */
 }
 .btn--xs .btn__icon {
   width: 16px;               /* XS size icon */
@@ -2678,8 +3054,8 @@ a.chip:hover,
    ============================================================ */
 /* Figma: atom 1058:15292, molecule 1090:7685, organism 3095:6862.
    Each level ships a light and a dark variant. Dot colour is the only
-   per-theme value: light background -> "black 20" (#dbdbdb),
-   dark background -> "black 200" (#6b6b6b). Spacing uses the project's
+   per-theme value: light background -> "black 20" (#D9DADB),
+   dark background -> "black 200" (#6A6A6B). Spacing uses the project's
    px + spacing-token convention (gap 8=spacing/2, 40=spacing/10, etc.). */
 
 /* ---- Atom: a single dot ----
@@ -2780,9 +3156,9 @@ a.chip:hover,
    organism 3318:10416)
    ============================================================ */
 /* 48x48 items, radius 16, Body 2 (18px/1.5). Item states:
-   Default (black text / transparent), hover (black 10 #f5f5f5),
-   pressed (black 20 #dbdbdb), focused (3px #ff00d9 ring),
-   disabled (black 200 #6b6b6b text), selected (black bg / white text).
+   Default (black text / transparent), hover (black 10 #F5F5F5),
+   pressed (black 20 #D9DADB), focused (3px #ff00d9 ring),
+   disabled (black 200 #6A6A6B text), selected (black bg / white text).
    Prev/next icon buttons reuse the chevron in currentColor. */
 .pagination-numbers {
   display: inline-flex;
@@ -2802,8 +3178,8 @@ a.chip:hover,
   border-radius: var(--radius-16);           /* radius/16 */
   background: transparent;
   font-family: var(--font-body);
-  font-size: 18px;                           /* Body 2 */
-  line-height: 1.5;
+  font-size: var(--type-body-2-size);  /* Body 2 */
+  line-height: var(--type-body-2-lh);
   color: var(--black-500);
   text-decoration: none;
   cursor: pointer;
@@ -2827,7 +3203,7 @@ a.chip:hover,
 }
 .pagination-item:disabled,
 .pagination-item[aria-disabled="true"] {
-  color: var(--black-200);                   /* disabled #6b6b6b */
+  color: var(--black-200);                   /* disabled #6A6A6B */
   background: transparent;
   cursor: default;
   pointer-events: none;
@@ -2858,7 +3234,7 @@ a.chip:hover,
   outline-offset: -2px;
 }
 .pagination-numbers__btn:disabled {
-  color: var(--black-50);                    /* muted chevron #cccccc */
+  color: var(--black-50);                    /* muted chevron #C8C9CC */
   background: transparent;
   cursor: default;
 }
@@ -2934,9 +3310,9 @@ a.chip:hover,
   padding: 0 var(--spacing-4);           /* 16, both states */
   border-radius: var(--radius-24);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: var(--type-link-2-size);  /* Link 2 */
   font-weight: 500;                      /* IBM Plex Sans Medium */
-  line-height: normal;
+  line-height: var(--type-link-2-lh);
   color: var(--black-500);
   text-decoration: none;
   white-space: nowrap;

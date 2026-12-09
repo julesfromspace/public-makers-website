@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -41,23 +41,40 @@
             48: "var(--spacing-48)",
           },
           colors: {
-            ink: "#1e1e1e",
-            "neutral-400": "#444444",
-            "neutral-300": "#6b6b6b",
-            "neutral-100": "#f5f5f5",
-            "projects-yellow": "#fae1aa",
+            ink: "var(--ink)",
+            "neutral-400": "var(--black-300)",
+            "neutral-300": "var(--black-200)",
+            "neutral-100": "var(--grey-10)",
+            "projects-yellow": "var(--yellow-10)",
           },
           fontFamily: {
             display: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
             body: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
             mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
           },
+          // Type scale — each entry carries the style's size AND line height,
+          // so `text-h5` is the whole Figma style, never a size on its own.
+          fontSize: {
+            display: ["var(--type-display-size)", "var(--type-display-lh)"],
+            h1: ["var(--type-h1-size)", "var(--type-h1-lh)"],
+            h2: ["var(--type-h2-size)", "var(--type-h2-lh)"],
+            h3: ["var(--type-h3-size)", "var(--type-h3-lh)"],
+            h4: ["var(--type-h4-size)", "var(--type-h4-lh)"],
+            h5: ["var(--type-h5-size)", "var(--type-h5-lh)"],
+            h6: ["var(--type-h6-size)", "var(--type-h6-lh)"],
+            "body-1": ["var(--type-body-1-size)", "var(--type-body-1-lh)"],
+            "body-2": ["var(--type-body-2-size)", "var(--type-body-2-lh)"],
+            "body-3": ["var(--type-body-3-size)", "var(--type-body-3-lh)"],
+            "body-4": ["var(--type-body-4-size)", "var(--type-body-4-lh)"],
+            "link-1": ["var(--type-link-1-size)", "var(--type-link-1-lh)"],
+            "link-2": ["var(--type-link-2-size)", "var(--type-link-2-lh)"],
+          },
         },
       },
     };
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=156" />
+  <link rel="stylesheet" href="styles.css?v=198" />
 </head>
 
 <!-- Per-page accent: yellow for the active "Projects" tab. -->
@@ -96,16 +113,16 @@
     <!-- ===== Hero (yellow panel: title + filter chips) ===== -->
     <section>
       <div class="hero-folder">
-        <div class="rounded-40 bg-projects-yellow px-6 pb-4 pt-4 md:px-6 min-h-[240px] md:min-h-[400px] xl:min-h-[640px] xl:px-0 xl:pb-10 xl:pt-16">
+        <div class="rounded-40 bg-projects-yellow px-6 pb-4 pt-4 md:px-6 min-h-[240px] md:min-h-[300px] xl:min-h-[640px] xl:px-0 xl:pb-10 xl:pt-16">
           <div class="grid grid-cols-4 gap-2 md:grid-cols-8 md:gap-y-0 xl:grid-cols-12 xl:gap-y-2">
             <!-- Title -->
-            <h1 class="col-span-4 mb-6 font-display font-normal text-[41px] leading-[1] text-ink md:col-span-8 xl:col-span-12 xl:mb-16 xl:px-[118px] xl:text-[91px] xl:leading-[91px]">
+            <h1 class="col-span-4 mb-6 font-display font-normal text-h4 text-ink md:col-span-8 xl:col-span-12 xl:mb-16 xl:px-[118px] xl:text-h2">
               Projects
             </h1>
 
             <!-- Filter -->
             <div class="col-span-4 flex flex-col gap-4 md:col-span-8 xl:col-span-12 xl:pb-6 xl:px-[117px]">
-              <p class="font-body text-[14px] leading-[normal] text-black md:text-[18px] md:leading-[1.4]">Filter by category:</p>
+              <p class="font-body text-body-4 text-black md:text-body-2">Filter by category:</p>
               <ul class="flex flex-wrap items-center gap-2 md:gap-4 xl:flex-nowrap" role="list">
                 <li>
                   <button type="button" class="chip chip--scale" aria-pressed="false">Micro-Masterclass (MM)<span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.0606 12L19.5 5.56058L18.4394 4.5L12 10.9394L5.56072 4.5L4.5 5.56058L10.9394 12L4.5 18.4394L5.56072 19.5L12 13.0606L18.4394 19.5L19.5 18.4394L13.0606 12Z" /></svg></span></button>
@@ -439,7 +456,7 @@
     import * as Motion from "https://cdn.jsdelivr.net/npm/motion@14.1.0/+esm";
     window.Motion = Motion;
   </script>
-  <script src="script.js?v=50"></script>
+  <script src="script.js?v=52"></script>
   <!-- nav-mobile — phone bottom nav (Figma 674:10045) -->
   <nav class="nav-mobile" aria-label="Sections">
     <div class="nav-mobile__bar">
