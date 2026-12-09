@@ -564,7 +564,6 @@ img {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--spacing-2);                 /* 8 */
-  padding: 0 var(--spacing-2);           /* phone: px 8, grid align */
 }
 
 .hero-folder__title h1 {
@@ -575,10 +574,6 @@ img {
   line-height: var(--type-h4-lh);
   text-wrap: pretty;
   color: var(--ink);
-}
-
-@media (min-width: 750px) {
-  .hero-folder__title { padding: 0; }
 }
 
 @media (min-width: 1281px) {
@@ -601,6 +596,8 @@ img {
 }
 
 /* ---- Content slot ---- */
+/* No horizontal padding of its own: the panel's 16 / 24 / 0 is the whole
+   inset, so title and content share one edge at every size. */
 .hero-folder__content {
   display: flex;
   align-items: flex-start;
@@ -797,6 +794,61 @@ img {
     grid-column: 6 / span 6;
     min-width: 0;
   }
+}
+
+/* ---- Content: the Projects filter (that page's own slot) ----
+   A label over the chip row. Stacks at every size; on desktop it sits on
+   the page grid at cols 2-11, where the title is. */
+.projects-filter {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-4);                 /* 16 */
+  width: 100%;
+}
+.projects-filter__label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--type-body-4-size);    /* Body 4 */
+  line-height: var(--type-body-4-lh);
+  color: var(--black-500);
+}
+.projects-filter__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);                 /* 8 */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 750px) {
+  .projects-filter__label {
+    font-size: var(--type-body-2-size);  /* Body 2 */
+    line-height: var(--type-body-2-lh);
+  }
+  .projects-filter__chips { gap: var(--spacing-4); }   /* 16 */
+}
+@media (min-width: 1281px) {
+  .projects-filter {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--spacing-10);       /* 40 — xl gutter */
+    row-gap: var(--spacing-4);           /* 16 */
+    padding-bottom: var(--spacing-6);    /* 24 */
+  }
+  .projects-filter > * { grid-column: 2 / span 10; }
+  .projects-filter__chips { flex-wrap: nowrap; }
+}
+
+/* ---- Content: the Join us journey carousel (that page's own slot) ----
+   The track bleeds to both folder edges so the hero folder's rounded
+   overflow-hidden is what clips a card. Below xl that means cancelling the
+   panel's padding plus the slot's own 8; at xl the panel has no side
+   padding, so the row only carries the grid inset. */
+.joinus-journey {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
 }
 
 /* ---- Large text (Figma "large text" 712:9585 desktop / 3187:13324 tablet /
@@ -2046,7 +2098,7 @@ a.chip:hover,
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: var(--radius-16);
+  border-radius: var(--radius-8);
 }
 .card__desc,
 .card__media { display: none; }
@@ -3034,9 +3086,9 @@ a.chip:hover,
   border-color: transparent;
   color: var(--white);
 }
-/* The secondary icon button runs a smaller glyph than its size variant's
-   default (12 in the 32 XS pad). */
-.btn--dark.btn--secondary.btn--icon .btn__icon { width: 12px; height: 12px; }
+/* XS runs a smaller glyph than that size's default: 12 in the 32 pad.
+   Scoped to XS so Default keeps .btn--icon's 24. */
+.btn--dark.btn--secondary.btn--icon.btn--xs .btn__icon { width: 12px; height: 12px; }
 .btn--dark.btn--secondary.btn--icon:hover  { background: var(--white-28); }
 .btn--dark.btn--secondary.btn--icon:active { background: var(--white-16); }
 .btn--dark.btn--secondary.btn--icon:disabled,

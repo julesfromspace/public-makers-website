@@ -70,7 +70,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=198" />
+  <link rel="stylesheet" href="styles.css?v=204" />
 </head>
 
 <!-- Per-page accent: blue for the active "Partners" tab. -->
@@ -106,22 +106,15 @@
   </header>
 
   <main>
-    <!-- ===== Hero folder (Figma 601:10406, content=Default) =====
-         "ordner" blue card. Phone/tablet: px24 py16, gap24, 41px title +
-         21px text (473 wide on tablet); min-height 240 / 400 / 640.
-         Desktop (xl): the card spans the tier, so title and text sit on the
-         page grid — title cols 2-11, text cols 2-10 (the 1010 dev width) —
-         instead of being pushed in by px118 / px117. Card pb40, title py64,
-         text pb24. Outer margin 16/40/40. -->
-    <section>
-      <div class="hero-folder">
-        <div class="flex flex-col gap-6 rounded-40 bg-partners-blue px-6 pb-4 pt-4 min-h-[240px] md:min-h-[300px] xl:grid xl:grid-cols-12 xl:content-start xl:gap-x-10 xl:gap-y-0 xl:min-h-[640px] xl:px-0 xl:pb-10 xl:pt-0">
-          <h1 class="font-display font-normal text-balance text-h4 text-ink xl:col-span-10 xl:col-start-2 xl:whitespace-nowrap xl:py-16 xl:text-h2">
-            Our partners
-          </h1>
-          <p class="font-body text-body-1 text-black md:w-[559px] md:text-h5 md:text-pretty xl:col-span-9 xl:col-start-2 xl:w-auto xl:pb-6 xl:text-h4">
-            We bridge the gap between fresh ideas and institutional constraints. Co-create tested solutions with our network and drive real change from the inside out.
-          </p>
+    <!-- ===== Hero folder (Figma 601:10406), content = "text" =====
+         The panel takes its fill from --selected-tab-color on <body>. ===== -->
+    <section class="hero-folder">
+      <div class="hero-folder__panel">
+        <div class="hero-folder__title">
+          <h1>For partners</h1>
+        </div>
+        <div class="hero-folder__content hero-content--text">
+          <p>We bridge the gap between fresh ideas and institutional constraints. Co-create tested solutions with our network and drive real change from the inside out.</p>
         </div>
       </div>
     </section>
