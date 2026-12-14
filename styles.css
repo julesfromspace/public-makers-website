@@ -492,11 +492,11 @@ img {
      |- Back button   optional, a .link with a leading arrow
      |- Title
      |- Content slot  <- .hero-content--text | --image | --text-image
-                         | --event-meta
+                         | --text-chips | --event-meta
                          (Figma "hero folder content" 3613:21165; the
-                         variants are named text, image, text+image and
-                         event meta — "+" and spaces become "-" in the
-                         class, as --event-meta already does)
+                         variants are named text, image, text+image,
+                         text+chips and event meta — "+" and spaces become
+                         "-" in the class, as --event-meta already does)
    The panel takes the page accent, so a page only has to set
    --selected-tab-color on <body>; orange is the :root default. */
 .hero-folder {
@@ -721,6 +721,88 @@ img {
   .hero-content--text-image img { grid-column: 8 / span 4; }
 }
 
+/* Content: "text+chips" variant — a lead over a labelled chip row.
+   (Figma 4010:19065 desktop / 4010:19108 tablet / 4010:19121 phone.)
+   The lead sizes exactly like the --text variant: H6 on phone, 559 wide
+   at H5 on tablet, 9 columns at H4 on desktop. The label steps
+   Body 4 / Body 3 / Body 2, and the 16 between label and chips holds at
+   every size; the chips themselves sit 8 apart on phone, 16 from md. */
+.hero-content--text-chips {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-10);                /* 40 — lead -> filters */
+  width: 100%;
+}
+.hero-content--text-chips > p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--type-h6-size);        /* H6 */
+  line-height: var(--type-h6-lh);
+  color: var(--black-500);
+}
+.hero-content__filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);                 /* 16 — label -> chips */
+}
+.hero-content__filters-label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--type-body-4-size);    /* Body 4 */
+  line-height: var(--type-body-4-lh);
+  color: var(--black-500);
+}
+.hero-content__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);                 /* phone: 8, row and column */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 750px) {
+  .hero-content--text-chips > p {
+    width: 559px;                        /* the variant's dev annotation */
+    max-width: 100%;
+    font-size: var(--type-h5-size);      /* H5 */
+    line-height: var(--type-h5-lh);
+    text-wrap: pretty;
+  }
+  .hero-content__filters-label {
+    font-size: var(--type-body-3-size);  /* Body 3 */
+    line-height: var(--type-body-3-lh);
+  }
+  .hero-content__chips { gap: var(--spacing-4); }   /* 16 from md up */
+}
+@media (min-width: 1281px) {
+  /* Straight on the page grid, as the title: lead on cols 2-10 (the 1010
+     dev width), the filters on cols 2-11. */
+  .hero-content--text-chips {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--spacing-10);       /* 40 — xl gutter */
+    row-gap: var(--spacing-20);          /* 80 — lead -> filters, a minimum */
+    /* Take the panel's leftover height and sit the two rows at its ends,
+       so the filters rest on the folder's bottom edge however tall the
+       hero is. The 80 row-gap stays the floor when space runs short. */
+    flex: 1;
+    align-content: space-between;
+  }
+  .hero-content--text-chips > p {
+    grid-column: 2 / span 9;
+    width: auto;                         /* the grid sizes it now */
+    font-size: var(--type-h4-size);      /* H4 */
+    line-height: var(--type-h4-lh);
+  }
+  .hero-content__filters { grid-column: 2 / span 10; }
+  .hero-content__filters-label {
+    font-size: var(--type-body-2-size);  /* Body 2 */
+    line-height: var(--type-body-2-lh);
+  }
+  .hero-content__chips { flex-wrap: nowrap; }
+}
+
 /* Content: event meta — badge + labelled details beside the event image.
    Stacked below xl, side by side on desktop. */
 .hero-content--event-meta {
@@ -794,50 +876,6 @@ img {
     grid-column: 6 / span 6;
     min-width: 0;
   }
-}
-
-/* ---- Content: the Projects filter (that page's own slot) ----
-   A label over the chip row. Stacks at every size; on desktop it sits on
-   the page grid at cols 2-11, where the title is. */
-.projects-filter {
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--spacing-4);                 /* 16 */
-  width: 100%;
-}
-.projects-filter__label {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--type-body-4-size);    /* Body 4 */
-  line-height: var(--type-body-4-lh);
-  color: var(--black-500);
-}
-.projects-filter__chips {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-2);                 /* 8 */
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-@media (min-width: 750px) {
-  .projects-filter__label {
-    font-size: var(--type-body-2-size);  /* Body 2 */
-    line-height: var(--type-body-2-lh);
-  }
-  .projects-filter__chips { gap: var(--spacing-4); }   /* 16 */
-}
-@media (min-width: 1281px) {
-  .projects-filter {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    column-gap: var(--spacing-10);       /* 40 — xl gutter */
-    row-gap: var(--spacing-4);           /* 16 */
-    padding-bottom: var(--spacing-6);    /* 24 */
-  }
-  .projects-filter > * { grid-column: 2 / span 10; }
-  .projects-filter__chips { flex-wrap: nowrap; }
 }
 
 /* ---- Content: the Join us journey carousel (that page's own slot) ----

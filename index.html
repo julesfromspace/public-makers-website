@@ -89,7 +89,7 @@
   </script>
 
   <!-- Project styles: nav folder-tab clip-path + scroll-morph live here -->
-  <link rel="stylesheet" href="styles.css?v=204" />
+  <link rel="stylesheet" href="styles.css?v=211" />
 </head>
 
 <body class="bg-white text-black font-body antialiased">
@@ -104,9 +104,9 @@
       <a class="tab" href="approach.html">
         <span class="tab__label">Approach</span>
       </a>
-      <!-- Projects temporarily hidden from the nav.
-      <a class="tab" href="projects.html">
-        <span class="tab__label">Projects</span>
+      <!-- Events are reached from the landing page carousel, not the nav.
+      <a class="tab" href="events.html">
+        <span class="tab__label">Events</span>
       </a>
       -->
       <a class="tab" href="partners.html">
@@ -377,14 +377,25 @@
           <div class="pointer-events-none absolute inset-y-0 right-0 w-4 bg-gradient-to-l from-white to-transparent md:w-10 xl:w-20"></div>
         </div>
 
-        <!-- Carousel pagination: prev/next cycle the strip one card at a time;
-             dots track position. Prev is disabled at the start.
-             The controls sit in their own row (Figma 3619:23416 /
-             3232:12975 / 3104:7920), pushed to the end of the tier's last
-             column: the right margin on phone and tablet, column 11 on
-             desktop. Strip->row gap 48 / 48 / 40. -->
-        <div class="mt-12 grid grid-cols-4 gap-x-4 px-4 md:grid-cols-8 md:gap-x-6 md:px-10 lg:gap-x-8 xl:mt-10 xl:grid-cols-12 xl:gap-x-10">
-        <div class="col-span-4 flex justify-end md:col-span-8 xl:col-span-11">
+        <!-- Carousel footer: the "see all" button on the left, the pagination
+             on the right (prev/next cycle the strip one card at a time; dots
+             track position, prev is disabled at the start). The row sits on
+             the tier's last column — the right margin on tablet, column 11 on
+             desktop. Phone stacks the two 40 apart, both flush right, the
+             pagination on top so it stays nearest the strip (flex-col-reverse
+             against the DOM order the row keeps from md up).
+             Strip->row gap 40 / 48 / 40. Figma 3619:23416 / 3232:12975 /
+             3104:7920. -->
+        <div class="mt-10 grid grid-cols-4 gap-x-4 px-4 md:mt-12 md:grid-cols-8 md:gap-x-6 md:px-10 lg:gap-x-8 xl:mt-10 xl:grid-cols-12 xl:gap-x-10">
+        <div class="col-span-4 flex flex-col-reverse items-end gap-10 md:col-span-8 md:flex-row md:items-center md:justify-between md:gap-0 xl:col-span-11">
+          <a href="events.html" class="btn btn--secondary">
+            <span class="btn__label">See all events</span>
+            <!-- assets/arrow up right.svg, inlined so it takes the button's
+                 colour through currentColor instead of its baked-in black. -->
+            <svg class="btn__icon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+              <path d="M10 6V8H22.59L6 24.59L7.41 26L24 9.41V22H26V6H10Z"/>
+            </svg>
+          </a>
         <div
           class="pagination-controls"
           data-pagination
@@ -622,8 +633,8 @@
   <nav class="nav-mobile" aria-label="Sections">
     <div class="nav-mobile__bar">
         <a class="nav-item-mobile" href="approach.html">Approach</a>
-        <!-- Projects temporarily hidden from the nav.
-        <a class="nav-item-mobile" href="projects.html">Projects</a>
+        <!-- Events are reached from the landing page carousel, not the nav.
+        <a class="nav-item-mobile" href="events.html">Events</a>
         -->
         <a class="nav-item-mobile" href="partners.html">Partners</a>
         <a class="nav-item-mobile" href="about.html">About</a>

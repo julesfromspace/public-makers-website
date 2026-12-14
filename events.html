@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects — public makers</title>
+  <title>Events — public makers</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,7 +45,6 @@
             "neutral-400": "var(--black-300)",
             "neutral-300": "var(--black-200)",
             "neutral-100": "var(--grey-10)",
-            "projects-yellow": "var(--yellow-10)",
           },
           fontFamily: {
             display: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
@@ -74,10 +73,11 @@
     };
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=204" />
+  <link rel="stylesheet" href="styles.css?v=211" />
 </head>
 
-<!-- Per-page accent: yellow for the active "Projects" tab. -->
+<!-- Per-page accent: yellow. Reached from the landing page carousel;
+     deliberately not in the nav. -->
 <body class="bg-white text-black font-body antialiased" style="--selected-tab-color: var(--yellow-10);">
   <!-- ===== Navigation ===== -->
   <header class="nav" id="nav">
@@ -90,9 +90,9 @@
       <a class="tab" href="approach.html">
         <span class="tab__label">Approach</span>
       </a>
-      <!-- Projects temporarily hidden from the nav.
-      <a class="tab" href="projects.html">
-        <span class="tab__label">Projects</span>
+      <!-- Events are reached from the landing page carousel, not the nav.
+      <a class="tab" href="events.html">
+        <span class="tab__label">Events</span>
       </a>
       -->
       <a class="tab" href="partners.html">
@@ -110,30 +110,32 @@
   </header>
 
   <main>
-    <!-- ===== Hero folder (Figma 601:10406). The content slot is this
-         page's own: a label over the filter chips. On desktop it sits on
-         the page grid at cols 2-11, as the title does. ===== -->
+    <!-- ===== Hero folder (Figma 601:10406), content = "text+chips":
+         a lead over the labelled filter row. ===== -->
     <section class="hero-folder">
       <div class="hero-folder__panel">
         <div class="hero-folder__title">
-          <h1>Projects</h1>
+          <h1>Events</h1>
         </div>
-        <div class="hero-folder__content projects-filter">
-          <p class="projects-filter__label">Filter by category:</p>
-          <ul class="projects-filter__chips" role="list">
-            <li>
-              <button type="button" class="chip chip--scale" aria-pressed="false">Micro-Masterclass (MM)<span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.0606 12L19.5 5.56058L18.4394 4.5L12 10.9394L5.56072 4.5L4.5 5.56058L10.9394 12L4.5 18.4394L5.56072 19.5L12 13.0606L18.4394 19.5L19.5 18.4394L13.0606 12Z" /></svg></span></button>
-            </li>
-            <li>
-              <button type="button" class="chip chip--scale" aria-pressed="false">Hackathon<span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.0606 12L19.5 5.56058L18.4394 4.5L12 10.9394L5.56072 4.5L4.5 5.56058L10.9394 12L4.5 18.4394L5.56072 19.5L12 13.0606L18.4394 19.5L19.5 18.4394L13.0606 12Z" /></svg></span></button>
-            </li>
-            <li>
-              <button type="button" class="chip chip--scale" aria-pressed="false">PM goes …<span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.0606 12L19.5 5.56058L18.4394 4.5L12 10.9394L5.56072 4.5L4.5 5.56058L10.9394 12L4.5 18.4394L5.56072 19.5L12 13.0606L18.4394 19.5L19.5 18.4394L13.0606 12Z" /></svg></span></button>
-            </li>
-            <li>
-              <button type="button" class="chip chip--scale" aria-pressed="false">Milestones<span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.0606 12L19.5 5.56058L18.4394 4.5L12 10.9394L5.56072 4.5L4.5 5.56058L10.9394 12L4.5 18.4394L5.56072 19.5L12 13.0606L18.4394 19.5L19.5 18.4394L13.0606 12Z" /></svg></span></button>
-            </li>
-          </ul>
+        <div class="hero-folder__content hero-content--text-chips">
+          <p>Through our change-making approach we organize &amp; host a broad range of events and formats.</p>
+          <div class="hero-content__filters">
+            <p class="hero-content__filters-label">Filter by category:</p>
+            <ul class="hero-content__chips" role="list">
+              <li>
+                <button type="button" class="chip chip--scale" aria-pressed="false">Micro-Masterclass (MM)<span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.0606 12L19.5 5.56058L18.4394 4.5L12 10.9394L5.56072 4.5L4.5 5.56058L10.9394 12L4.5 18.4394L5.56072 19.5L12 13.0606L18.4394 19.5L19.5 18.4394L13.0606 12Z" /></svg></span></button>
+              </li>
+              <li>
+                <button type="button" class="chip chip--scale" aria-pressed="false">Hackathon<span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.0606 12L19.5 5.56058L18.4394 4.5L12 10.9394L5.56072 4.5L4.5 5.56058L10.9394 12L4.5 18.4394L5.56072 19.5L12 13.0606L18.4394 19.5L19.5 18.4394L13.0606 12Z" /></svg></span></button>
+              </li>
+              <li>
+                <button type="button" class="chip chip--scale" aria-pressed="false">PM goes …<span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.0606 12L19.5 5.56058L18.4394 4.5L12 10.9394L5.56072 4.5L4.5 5.56058L10.9394 12L4.5 18.4394L5.56072 19.5L12 13.0606L18.4394 19.5L19.5 18.4394L13.0606 12Z" /></svg></span></button>
+              </li>
+              <li>
+                <button type="button" class="chip chip--scale" aria-pressed="false">Milestones<span class="chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.0606 12L19.5 5.56058L18.4394 4.5L12 10.9394L5.56072 4.5L4.5 5.56058L10.9394 12L4.5 18.4394L5.56072 19.5L12 13.0606L18.4394 19.5L19.5 18.4394L13.0606 12Z" /></svg></span></button>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -456,8 +458,8 @@
   <nav class="nav-mobile" aria-label="Sections">
     <div class="nav-mobile__bar">
         <a class="nav-item-mobile" href="approach.html">Approach</a>
-        <!-- Projects temporarily hidden from the nav.
-        <a class="nav-item-mobile" href="projects.html">Projects</a>
+        <!-- Events are reached from the landing page carousel, not the nav.
+        <a class="nav-item-mobile" href="events.html">Events</a>
         -->
         <a class="nav-item-mobile" href="partners.html">Partners</a>
         <a class="nav-item-mobile" href="about.html">About</a>
