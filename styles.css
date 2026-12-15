@@ -550,7 +550,7 @@ img {
    "Back" — not the name of the page it returns to:
 
      <div class="hero-folder__title">
-       <a class="link" href="projects.html">
+       <a class="link" href="events.html">
          <span class="link__icon" aria-hidden="true">
            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 19.5L11.5575 18.4425L5.8725 12.75H21V11.25H5.8725L11.5575 5.5575L10.5 4.5L3 12L10.5 19.5Z"/></svg>
          </span>
@@ -1947,14 +1947,14 @@ a.chip:hover,
    Phone = size M (615:8388): Body 2 18px, py8, data->divider gap16, title
    sans/lh1.5, date mono/lh-normal/w120, BOTH title + date black, data row
    no gap. tablet+ = size L: Body 1 21px, py16/gap24, sans date #6A6A6B. */
-.project-row {
+.event-row {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);                  /* 16 (M: data -> divider) */
   padding: var(--spacing-2) 0;            /* 8 vertical (M) */
   cursor: pointer;
 }
-.project-row__data {
+.event-row__data {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1965,14 +1965,14 @@ a.chip:hover,
   line-height: var(--type-body-2-lh);
   white-space: nowrap;
 }
-.project-row__title {
+.event-row__title {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--black-500);
 }
-.project-row__date {
+.event-row__date {
   flex: none;
   min-width: 120px;                       /* M: w120 */
   text-align: right;
@@ -1980,7 +1980,7 @@ a.chip:hover,
   line-height: var(--type-body-2-lh);     /* M date, Body 2 */
   color: var(--black-200);                /* #6A6A6B, black 200 */
 }
-.project-row__divider {
+.event-row__divider {
   height: 2px;
   width: 100%;
   background: var(--grey-10);             /* black 10 #F5F5F5 */
@@ -1988,19 +1988,19 @@ a.chip:hover,
 }
 /* Hovered state only on desktop (xl) — phone/tablet are touch, no hover. */
 @media (min-width: 1281px) {
-  .project-row:hover .project-row__divider,
-  .project-row:focus-within .project-row__divider {
+  .event-row:hover .event-row__divider,
+  .event-row:focus-within .event-row__divider {
     background: var(--black-500);         /* hovered */
   }
 }
 /* Tablet + desktop (>= md 750): size L. */
 @media (min-width: 750px) {
-  .project-row {
+  .event-row {
     gap: var(--spacing-6);                /* 24 */
     padding: var(--spacing-4) 0;          /* 16 vertical */
   }
-  .project-row__data { font-size: var(--type-body-1-size); line-height: var(--type-body-1-lh); }  /* Body 1 */
-  .project-row__date {
+  .event-row__data { font-size: var(--type-body-1-size); line-height: var(--type-body-1-lh); }  /* Body 1 */
+  .event-row__date {
     min-width: 162px;
     font-family: var(--font-body);        /* L: sans */
     line-height: 1.4;

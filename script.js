@@ -694,15 +694,15 @@
   });
 })();
 
-// Projects archive — show the row's image in the preview slot on hover.
+// Events archive — show the row's image in the preview slot on hover.
 // Single mouseleave handler on the list so movement between rows doesn't flicker.
 (function () {
-  const list    = document.querySelector("[data-project-list]");
-  const frame   = document.querySelector("[data-project-preview]");
-  const imgEl   = document.querySelector("[data-project-preview-img]");
+  const list    = document.querySelector("[data-event-list]");
+  const frame   = document.querySelector("[data-event-preview]");
+  const imgEl   = document.querySelector("[data-event-preview-img]");
   if (!list || !frame || !imgEl) return;
 
-  list.querySelectorAll(".project-row[data-hover-image]").forEach((row) => {
+  list.querySelectorAll(".event-row[data-hover-image]").forEach((row) => {
     row.addEventListener("mouseenter", () => {
       const src = row.getAttribute("data-hover-image");
       if (!src) return;
