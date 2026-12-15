@@ -800,7 +800,7 @@ img {
     font-size: var(--type-body-2-size);  /* Body 2 */
     line-height: var(--type-body-2-lh);
   }
-  .hero-content__chips { flex-wrap: nowrap; }
+
 }
 
 /* Content: event meta — badge + labelled details beside the event image.
