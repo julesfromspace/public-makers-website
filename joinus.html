@@ -72,7 +72,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=216" />
+  <link rel="stylesheet" href="styles.css?v=218" />
 </head>
 
 <!-- Per-page accent: Join us tab becomes a BLACK folder tab with white text. -->
@@ -132,7 +132,7 @@
                  scrollable range, so the last card can reach its left-aligned
                  stop instead of being pinned flush against the clip edge. -->
               <div class="no-scrollbar overflow-x-auto -mx-4 md:-mx-6 md:pt-4 xl:mx-0 xl:pt-0" data-journey-track>
-                <ul class="flex w-max items-start gap-4 pl-4 md:items-stretch md:gap-10 md:pl-6 xl:pl-[118px]" role="list">
+                <ul class="flex w-max items-start gap-4 pl-4 md:items-stretch md:gap-10 md:pl-6" role="list">
                   <li class="w-[280px] flex-none md:w-[480px] xl:w-[632px]">
                     <article class="journey-step">
                       <h2 class="journey-step__title"><span class="journey-step__num">01</span>Application</h2>
@@ -194,9 +194,12 @@
               <!-- Pagination (dark): cycle through the journey steps.
                    Right-aligned on phone and tablet, left from xl.
                    Carousel -> pagination gap 24 / 40 / 64. -->
-              <div class="mt-6 flex justify-end md:mt-10 xl:mt-16 xl:justify-start">
+              <!-- Right-aligned on phone and tablet; from xl it sits on the
+                   page grid at col 2, lining up with the cards and the title
+                   rather than the panel's edge. -->
+              <div class="mt-6 flex justify-end md:mt-10 xl:mt-16 xl:grid xl:grid-cols-12 xl:gap-x-10">
               <div
-                class="pagination-controls pagination-controls--dark"
+                class="pagination-controls pagination-controls--dark xl:col-span-10 xl:col-start-2"
                 data-pagination
                 data-pagination-scroll="[data-journey-track]"
               >

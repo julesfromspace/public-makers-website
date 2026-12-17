@@ -888,6 +888,16 @@ img {
   align-items: stretch;
   width: 100%;
 }
+@media (min-width: 1281px) {
+  /* The row cannot be a grid item — it scrolls and is w-max — so its
+     lead-in is a padding, but one derived from the tier rather than a
+     fixed 118: col 2 starts one column plus one gutter in, and 100% here
+     is the track, which spans the panel. Keeps the first card on the same
+     line as the title and the pagination at every xl width. */
+  .joinus-journey [data-journey-track] > ul {
+    padding-left: calc((100% - 440px) / 12 + 40px);
+  }
+}
 
 /* ---- Large text (Figma "large text" 712:9585 desktop / 3187:13324 tablet /
    1429:5718 phone) ----
