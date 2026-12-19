@@ -1424,6 +1424,7 @@ img {
 /* Each bar is a track; an ::after fill scales 0 → 1 over one slide interval. */
 .hero-tab__bar {
   position: relative;
+  height: 2px;                           /* the track, same hairline as a divider */
   background: var(--white-56);           /* default/inactive bar */
   overflow: hidden;
 }
